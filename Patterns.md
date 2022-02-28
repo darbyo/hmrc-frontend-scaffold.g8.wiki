@@ -1,0 +1,11 @@
+## Patterns
+- Navigator
+- UserAnswers
+- Generator driven tests
+- FormBuilders
+- Looping patterns (how does this link to design thinking?)
+- Check Mode(s)
+- Back button or links
+- Statelessness and handling unexpected requests
+- Cleanup, maintaining data in consistent states
+- Views/View models (CYA)
