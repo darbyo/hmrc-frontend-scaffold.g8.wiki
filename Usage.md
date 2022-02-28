@@ -1,12 +1,10 @@
-## Usage
-
-### Before you start
+## Before you start
 
 Please drop by our [Slack channel](https://hmrcdigital.slack.com/archives/team-scaffolders) to say hi and see if we can offer you any support or guidance (requires an HMRC slack account).
 
 You will need to have sbt version 0.13.13 or later installed.
 
-### Creating a new service
+## Creating a new service
 To create a new service *locally*:
 * Run `sbt new hmrc/hmrc-frontend-scaffold.g8` and supply a name, e.g. _example-frontend_.
 * `cd` into the new directory, e.g. `cd example-frontend`
@@ -20,7 +18,7 @@ To create a new service *from Jenkins*:
 
 Both of the above options will create a standard Scala/Play microservice that will have all of the basics that you need to get started including the .g8 directory containing all of the scaffolds available for you to use.
 
-### Adding new pages using scaffolds
+## Adding new pages using scaffolds
 
 In your service's root directory is a hidden directory `.g8`, which contains all of the scaffolds available for you to use. Each will add a new screen or suite of related screens into your service.
 
