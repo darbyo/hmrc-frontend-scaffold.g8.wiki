@@ -19,24 +19,10 @@ It isn't a framework or a forms engine. It just gives you a plain old Scala micr
 
 It also doesn't try to solve _every_ problem.  It takes a lot of the grunt work out of creating screens, and makes it easy to wire them together into journeys; but you'll still need to do the wiring up, and of course handle any interactions with other microservices etc. that you need.
 
-##Patterns
-- Navigator - talk about appropriateness at scale (page-oriented approach?)
-- UserAnswers
- - Generator driven tests
- - FormBuilders
- - Looping patterns (how does this link to design thinking?)
- - Check Mode(s)
- - Back button or links
- - Statelessness and handling unexpected requests
- - Cleanup, maintaining data in consistent states
-- Views/View models (CYA)
-
-
-##Commit strategy
+## Commit strategy
 Have one!
 Migrate v commit 
 Commit v migrate
-
 
 ## Contributing
 
