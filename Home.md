@@ -3,10 +3,6 @@
 This repository is a [Giter8](http://www.foundweekends.org/giter8/) template to make building frontend services on the
 [HMRC Multichannel Digital Tax Platform](https://hmrc.github.io) (MDTP) easier.
 
-## Detailed Documentation
-
-Please see the [wiki](https://github.com/hmrc/hmrc-frontend-scaffold.g8/wiki) for detailed documentation (currently a work in progress).  An example service built using these scaffolds will be available soon for reference.
-
 ## Where to get help
 
 If you're thinking of using this scaffold to create a new service, or have any questions about it, please get in touch - drop us a line in our [Slack channel](https://hmrcdigital.slack.com/archives/team-scaffolders) (requires an HMRC slack account).
@@ -19,7 +15,7 @@ In particular, it makes it extremely quick and easy to create one-question-per-p
 
 ## What it isn't
 
-It isn't a framework or a forms engine.  It just gives you a plain old Scala microservice which you can develop, iterate and change as you like.  While you'll get the most benefit by using the patterns and scaffolds as-is, you aren't tied in to them; you're free to use or ignore them as you choose.
+It isn't a framework or a forms engine. It just gives you a plain old Scala microservice which you can develop, iterate and change as you like.  While you'll get the most benefit by using the patterns and scaffolds as-is, you aren't tied in to them; you're free to use or ignore them as you choose.
 
 It also doesn't try to solve _every_ problem.  It takes a lot of the grunt work out of creating screens, and makes it easy to wire them together into journeys; but you'll still need to do the wiring up, and of course handle any interactions with other microservices etc. that you need.
 
@@ -32,20 +28,45 @@ Please drop by our [Slack channel](https://hmrcdigital.slack.com/archives/team-s
 You will need to have sbt version 0.13.13 or later installed.
 
 ### Creating a new service
-
-To create a new service:
+To create a new service *locally*:
 * Run `sbt new hmrc/hmrc-frontend-scaffold.g8` and supply a name, e.g. _example-frontend_.
 * `cd` into the new directory, e.g. `cd example-frontend`
 * Initialise a git repo and make an initial commit, e.g. `git init && git add . && git commit -m 'Initial commit'`
 * Create a repository.yaml file and add the "repoVisibility: xxxxx" line to it (these can be copied from another HMRC repo - public one can be found in this repo), replace xxxxx with the actual string.
 
+To create a new service *from Jenkins*:
+* Go to [create-a-repository](https://build.tax.service.gov.uk/job/PlatOps/job/Tools/job/create-a-repository/)
+* Click 'Build with Parameters'
+* Choose the options for your repository and for 'Type' select 'Frontend Microservice - with scaffold'
+
+Both of the above options will create a standard Scala/Play microservice that will have all of the basics that you need to get started including the .g8 directory containing all of the scaffolds available for you to use.
+
 ### Adding new pages using scaffolds
 
-In your service's root directory is a hidden directory `.g8`, which contains all of the scaffolds available for you to use.  Each will add a new screen or suite of related screens into your service.
+In your service's root directory is a hidden directory `.g8`, which contains all of the scaffolds available for you to use. Each will add a new screen or suite of related screens into your service.
 
 To use a scaffold, run `sbt` in interactive mode and issue the command `g8Scaffold scaffoldName`, e.g. `g8Scaffold yesNoPage`.  The scaffold will ask you for some inputs, and create some new files (e.g. the `yesNoPage` scaffold will create a controller, view, and some specs).
 
 Exit out of `sbt` and run the bash script `migrate.sh` in the root directory of your service.  This will modify a couple of files in the service, including routes and messages.
+
+##Patterns
+- Navigator - talk about appropriateness at scale (page-oriented approach?)
+- UserAnswers
+ - Generator driven tests
+ - FormBuilders
+ - Looping patterns (how does this link to design thinking?)
+ - Check Mode(s)
+ - Back button or links
+ - Statelessness and handling unexpected requests
+ - Cleanup, maintaining data in consistent states
+- Views/View models (CYA)
+
+
+##Commit strategy
+Have one!
+Migrate v commit 
+Commit v migrate
+
 
 ## Contributing
 
