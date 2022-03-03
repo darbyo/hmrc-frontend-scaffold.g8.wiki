@@ -19,10 +19,11 @@ It isn't a framework or a forms engine. It just gives you a plain old Scala micr
 
 It also doesn't try to solve _every_ problem.  It takes a lot of the grunt work out of creating screens, and makes it easy to wire them together into journeys; but you'll still need to do the wiring up, and of course handle any interactions with other microservices etc. that you need.
 
-## Commit strategy
-Have one!
-Migrate v commit 
-Commit v migrate
+# Before you start
+
+Please drop by our [Slack channel](https://hmrcdigital.slack.com/archives/team-scaffolders) to say hi and see if we can offer you any support or guidance (requires an HMRC slack account).
+
+You will need to have sbt version 0.13.13 or later installed.
 
 ## Contributing
 
