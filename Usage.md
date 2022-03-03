@@ -177,7 +177,7 @@ Compilation will now be successful and unit tests passing.
 Add view model to CYA page, URLs, Navigation
 
 
-### Int Page
+## Int Page
 
 `~g8Scaffold IntPage`<br>
 `~ className [MyNewPage]:`<br>
