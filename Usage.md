@@ -1,10 +1,10 @@
-## Before you start
+# Before you start
 
 Please drop by our [Slack channel](https://hmrcdigital.slack.com/archives/team-scaffolders) to say hi and see if we can offer you any support or guidance (requires an HMRC slack account).
 
 You will need to have sbt version 0.13.13 or later installed.
 
-## Creating a new service
+# Creating a new service
 To create a new service *locally*:
 * Run `sbt new hmrc/hmrc-frontend-scaffold.g8` and supply a name, e.g. _example-frontend_.
 * `cd` into the new directory, e.g. `cd example-frontend`
@@ -19,7 +19,7 @@ To create a new service *via HMRC Jenkins*:
 
 The above options will both create a standard Scala/Play microservice that will have all of the basics that you need to get started including the .g8 directory containing all of the scaffolds available for you to use.
 
-## Adding new pages using scaffolds
+# Adding new pages using scaffolds
 
 In your service's root directory is a hidden directory `.g8`, which contains all of the scaffolds available for you to use. Each will add a new screen or suite of related screens into your service.
 
@@ -29,190 +29,248 @@ After you have used the scaffold to create the additional files that are needed,
 
 See below for individual examples for each scaffold type...
 
-### String Page
+## String Page
 
-~g8Scaffold stringPage
-~ class name [MyNewPage]: BusinessName
-~ maxLength [100]:
-~ success 
-	What you get -
-app/controllers/BusinessNameController.scala
-	app/forms/BusinessNameFormProvider.scala
-	app/pages/BusinessNamePage.scala
-	app/viewmodels/checkAnswers/BusinessNameSummary.scala
-	app/views/BusinessNameView.scala.html
-	generated-test/controllers/BusinessNameControllerSpec.scala
-	generated-test/forms/BusinessNameFormProviderSpec.scala
-	generated-test/pages/BusinessNamePageSpec.scala
-	migrations/BusinessName.sh
-Compile errors until adding routes etc…
-Post scaffold actions
-~./migrate.sh
--Passing unit tests
-Post migration considerations
-Update messages, Update validationAdd view model to CYA page, URLs, Navigation
+`~ g8Scaffold stringPage`<br>
+`~ class name [MyNewPage]: BusinessName`<br>
+`~ maxLength [100]:`<br>
+`~ success `<br>
 
-### Yes/No Page
-~g8Scaffold yesNoPage
-~ class name [MyNewPage]: DoesBusinessMakeSales
-~ success 
-	What you get -
-app/controllers/DoesBusinessMakeSalesController.scala
-app/forms/DoesBusinessMakeSalesFormProvider.scala
-app/pages/DoesBusinessMakeSalesPage.scala
-app/viewmodels/checkAnswers/DoesBusinessMakeSalesSummary.scala
-app/views/DoesBusinessMakeSalesView.scala.html
-generated-test/controllers/DoesBusinessMakeSalesControllerSpec.scala
-	generated-test/forms/DoesBusinessMakeSalesFormProviderSpec.scala
-	generated-test/pages/DoesBusinessMakeSalesPageSpec.scala
-migrations/DoesBusinessMakeSales.sh
-Compile errors until adding routes etc…
-Post scaffold actions
-~./migrate.sh
--Passing unit tests
-Post migration considerations
-Update messages, Add view model to CYA page, URLs, Navigation
+### What you get
 
-### Page
-~g8Scaffold page
-~ class name [MyNewPage]: BusinessInformation
-~ success 
-	What you get -
-		app/controllers/BusinessInformationController.scala
-app/views/BusinessInformationView.scala.html
-generated-test/controllers/BusinessInformationControllerSpec.scala
-migrations/BusinessInformation.sh
-Compile successfully and tests pass as no reference to routes on the submission
+app/controllers/BusinessNameController.scala <br>
+app/forms/BusinessNameFormProvider.scala <br>
+app/pages/BusinessNamePage.scala <br>
+app/viewmodels/checkAnswers/BusinessNameSummary.scala <br>
+app/views/BusinessNameView.scala.html <br>
+generated-test/controllers/BusinessNameControllerSpec.scala <br>
+generated-test/forms/BusinessNameFormProviderSpec.scala <br>
+generated-test/pages/BusinessNamePageSpec.scala <br>
+migrations/BusinessName.sh <br>
 
-Post scaffold actions
-~./migrate.sh
+### Post scaffold actions
 
-Post migration considerations
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+
+run `~./migrate.sh`
+
+Compilation will now be successful and unit tests passing.
+
+### Post migration considerations
+
+Update messages, update validation, add view model to CYA page, URLs, Navigation
+
+## Yes/No Page
+
+`~g8Scaffold yesNoPage`<br>
+`~ class name [MyNewPage]: DoesBusinessMakeSales`<br>
+`~ success`<br>
+
+### What you get
+
+app/controllers/DoesBusinessMakeSalesController.scala <br>
+app/forms/DoesBusinessMakeSalesFormProvider.scala <br>
+app/pages/DoesBusinessMakeSalesPage.scala <br>
+app/viewmodels/checkAnswers/DoesBusinessMakeSalesSummary.scala <br>
+app/views/DoesBusinessMakeSalesView.scala.html <br>
+generated-test/controllers/DoesBusinessMakeSalesControllerSpec.scala <br>
+generated-test/forms/DoesBusinessMakeSalesFormProviderSpec.scala <br>
+generated-test/pages/DoesBusinessMakeSalesPageSpec.scala <br>
+migrations/DoesBusinessMakeSales.sh <br>
+
+### Post scaffold actions
+
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+
+run `~./migrate.sh`
+
+Compilation will now be successful and unit tests passing.
+
+### Post migration considerations
+Update messages, add view model to CYA page, URLs, Navigation
+
+## Page
+
+`~g8Scaffold page`<br>
+`~ class name [MyNewPage]: BusinessInformation`<br>
+`~ success`
+
+### What you get
+
+app/controllers/BusinessInformationController.scala <br>
+app/views/BusinessInformationView.scala.html <br>
+generated-test/controllers/BusinessInformationControllerSpec.scala <br>
+migrations/BusinessInformation.sh <br>
+
+### Post scaffold actions
+
+run `~./migrate.sh`
+
+### Post migration considerations
+
 Update messages + add content, URL, Navigation
 
-### Question Page
-~g8Scaffold questionPage
-~ class name [MyNewPage]: BusinessAddress
-~ field1Name [field1]: Address Line 1
-~ field1MaxLength [100]:
-~ field2Name [field1]: Postcode
-~ field2MaxLength [100]: 7 
-~ success 
-	What you get -
-app/controllers/BusinessAddressController.scala
-app/forms/BusinessAddressFormProvider.scala
-app/models/BusinessAddress.scala
-app/pages/BusinessAddressPage.scala
-app/viewmodels/checkAnswers/BusinessAddressSummary.scala
-app/views/BusinessAddressView.scala.html
-generated-test/controllers/BusinessAddressControllerSpec.scala
-	generated-test/forms/BusinessAddressFormProviderSpec.scala
-	generated-test/pages/BusinessAddressPageSpec.scala
-	migrations/BusinessAddress.sh
+## Question Page
+
+`~ g8Scaffold questionPage`<br>
+`~ class name [MyNewPage]: BusinessAddress`<br>
+`~ field1Name [field1]: Address Line 1`<br>
+`~ field1MaxLength [100]:`<br>
+`~ field2Name [field1]: Postcode`<br>
+`~ field2MaxLength [100]: 7`<br>
+`~ success`
+
+### What you get
+
+app/controllers/BusinessAddressController.scala <br>
+app/forms/BusinessAddressFormProvider.scala <br>
+app/models/BusinessAddress.scala <br>
+app/pages/BusinessAddressPage.scala <br>
+app/viewmodels/checkAnswers/BusinessAddressSummary.scala <br>
+app/views/BusinessAddressView.scala.html <br>
+generated-test/controllers/BusinessAddressControllerSpec.scala <br>
+generated-test/forms/BusinessAddressFormProviderSpec.scala  <br>
+generated-test/pages/BusinessAddressPageSpec.scala <br>
+migrations/BusinessAddress.sh <br>
 Compile errors until adding routes etc…
-Post scaffold actions
-~./migrate.sh
--Passing unit tests
-Post migration considerations
+
+### Post scaffold actions
+
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+
+run `~./migrate.sh`
+
+Compilation will now be successful and unit tests passing.
+
+### Post migration considerations
 Update messages, Update validation on fields, Add additional fields, Add view model to CYA page, URLs, Navigation
 
-### Options Page
-~g8Scaffold optionsPage
-~ class name [MyNewPage]: PlaceOfBusiness
-~ title [placeOfBusiness]: What is your primary place of business?
-~ option1key [option1]: UK
-~ option1msg [Option 1]: UK
-~ option2key [option2]: EU
-~ option2msg [Option 2]: EU
-~ success 
-	What you get -
-app/controllers/PlaceOfBusinessController.scala
-app/forms/PlaceOfBusinessFormProvider.scala
-app/models/PlaceOfBusiness.scala
-app/pages/PlaceOfBusinessPage.scala
-app/viewmodels/checkAnswers/PlaceOfBusinessSummary.scala
-app/views/PlaceOfBusinessView.scala.html
-generated-test/controllers/PlaceOfBusinessControllerSpec.scala
-	generated-test/forms/PlaceOfBusinessFormProviderSpec.scala
-	generated-test/pages/PlaceOfBusinessPageSpec.scala
-migrations/PlaceOfBusiness.sh
--Compile errors until adding routes etc…
+## Options Page
 
-Post scaffold actions
-~./migrate.sh
--Passing unit tests
-Post migration considerations
+`~g8Scaffold optionsPage`<br>
+`~ class name [MyNewPage]: PlaceOfBusiness`<br>
+`~ title [placeOfBusiness]: What is your primary place of business?`<br>
+`~ option1key [option1]: UK`<br>
+`~ option1msg [Option 1]: UK`<br>
+`~ option2key [option2]: EU`<br>
+`~ option2msg [Option 2]: EU`<br>
+`~ success`
+
+### What you get
+
+app/controllers/PlaceOfBusinessController.scala <br>
+app/forms/PlaceOfBusinessFormProvider.scala <br>
+app/models/PlaceOfBusiness.scala <br>
+app/pages/PlaceOfBusinessPage.scala <br>
+app/viewmodels/checkAnswers/PlaceOfBusinessSummary.scala <br>
+app/views/PlaceOfBusinessView.scala.html <br>
+generated-test/controllers/PlaceOfBusinessControllerSpec.scala <br>
+generated-test/forms/PlaceOfBusinessFormProviderSpec.scala <br>
+generated-test/pages/PlaceOfBusinessPageSpec.scala <br>
+migrations/PlaceOfBusiness.sh <br>
+
+### Post scaffold actions
+
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+
+run `~./migrate.sh`
+
+Compilation will now be successful and unit tests passing.
+
+### Post migration considerations
+
 Add view model to CYA page, URLs, Navigation
 
 
 ### Int Page
-~g8Scaffold IntPage
-~ className [MyNewPage]: 
-~ minimum [0]: 
-	~maximum [Int.MaxValue]: 100000
-~ success 
-	What you get -
-app/controllers/HowManyEmployeesController.scala
-	app/forms/HowManyEmployeesFormProvider.scala
-	app/pages/HowManyEmployeesPage.scala
-	app/viewmodels/checkAnswers/HowManyEmployeesSummary.scala
-	app/views/HowManyEmployeesView.scala.html
-generated-test/controllers/HowManyEmployeesControllerSpec.scala
-	generated-test/forms/HowManyEmployeesFormProviderSpec.scala
-	generated-test/pages/HowManyEmployeesPageSpec.scala
-	migrations/HowManyEmployees.sh
-Compile errors until adding routes etc…
-Post scaffold actions
-~./migrate.sh
--Passing unit tests
-Post migration considerations
+
+`~g8Scaffold IntPage`<br>
+`~ className [MyNewPage]:`<br>
+`~ minimum [0]:`<br>
+`~ maximum [Int.MaxValue]: 100000`<br>
+`~ success`
+
+### What you get
+
+app/controllers/HowManyEmployeesController.scala <br>
+app/forms/HowManyEmployeesFormProvider.scala <br>
+app/pages/HowManyEmployeesPage.scala <br>
+app/viewmodels/checkAnswers/HowManyEmployeesSummary.scala <br>
+app/views/HowManyEmployeesView.scala.html <br>
+generated-test/controllers/HowManyEmployeesControllerSpec.scala <br>
+generated-test/forms/HowManyEmployeesFormProviderSpec.scala <br>
+generated-test/pages/HowManyEmployeesPageSpec.scala <br>
+migrations/HowManyEmployees.sh <br>
+
+### Post scaffold actions
+
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+
+run `~./migrate.sh`
+
+Compilation will now be successful and unit tests passing.
+
+###Post migration considerations
 Update messages, Update validationAdd view model to CYA page, URLs, Navigation
 
-### Date Page
-~g8Scaffold DatePage
-~ className [MyNewPage]: FirstSale
-~ success 
-	What you get -
-app/controllers/FirstSaleController.scala
-app/forms/FirstSaleFormProvider.scala
-app/pages/FirstSalePage.scala
-app/viewmodels/checkAnswers/FirstSaleSummary.scala
-app/views/FirstSaleView.scala.html
-generated-test/controllers/FirstSaleControllerSpec.scala
-generated-test/forms/FirstSaleFormProviderSpec.scala
-generated-test/pages/FirstSalePageSpec.scala
-migrations/FirstSale.sh
--Compile errors until adding routes etc…
-Post scaffold actions
-~./migrate.sh
--Passing unit tests
-Post migration considerations
-Update messages, Update validation, Add view model to CYA page, URLs, Navigation
+## Date Page
+`~ g8Scaffold DatePage`<br>
+`~ className [MyNewPage]: FirstSale`<br>
+`~ success`<br>
 
-### CheckBox Page
-~g8Scaffold DatePage
-~ className [MyNewPage]: SalesChannels
-~ title [salesChannels]: What sales channels do you use?
-~ option1key [option1]: Online
-~ option1msg [Option 1]: Online
-~ option2key [option2]: In person
-~ option2msg [Option 2]: In person
-~ success 
-	What you get -
-app/controllers/SalesChannelsController.scala
-app/forms/SalesChannelsFormProvider.scala
-app/models/SalesChannels.scala
-app/pages/SalesChannelsPage.scala
-app/viewmodels/checkAnswers/SalesChannelsSummary.scala
-app/views/SalesChannelsView.scala.html
-generated-test/controllers/SalesChannelsControllerSpec.scala
-generated-test/forms/SalesChannelsFormProviderSpec.scala
-generated-test/pages/SalesChannelsPageSpec.scala
-migrations/SalesChannels.sh
--Compile errors until adding routes etc…
-Post scaffold actions
-~./migrate.sh
--Passing unit tests
-Post migration considerations
+### What you get
+
+app/controllers/FirstSaleController.scala <br>
+app/forms/FirstSaleFormProvider.scala <br>
+app/pages/FirstSalePage.scala <br>
+app/viewmodels/checkAnswers/FirstSaleSummary.scala <br>
+app/views/FirstSaleView.scala.html <br>
+generated-test/controllers/FirstSaleControllerSpec.scala <br>
+generated-test/forms/FirstSaleFormProviderSpec.scala <br>
+generated-test/pages/FirstSalePageSpec.scala <br>
+migrations/FirstSale.sh <br>
+
+### Post scaffold actions
+
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+
+run `~./migrate.sh`
+
+Compilation will now be successful and unit tests passing.
+
+### Post migration considerations
+Update messages, update validation, add view model to CYA page, URLs, Navigation
+
+## CheckBox Page
+
+`~ g8Scaffold DatePage`<br>
+`~ className [MyNewPage]: SalesChannels`<br>
+`~ title [salesChannels]: What sales channels do you use?`<br>
+`~ option1key [option1]: Online`<br>
+`~ option1msg [Option 1]: Online`<br>
+`~ option2key [option2]: In person`<br>
+`~ option2msg [Option 2]: In person`<br>
+`~ success `
+
+### What you get
+app/controllers/SalesChannelsController.scala <br>
+app/forms/SalesChannelsFormProvider.scala <br>
+app/models/SalesChannels.scala <br>
+app/pages/SalesChannelsPage.scala <br>
+app/viewmodels/checkAnswers/SalesChannelsSummary.scala <br>
+app/views/SalesChannelsView.scala.html <br>
+generated-test/controllers/SalesChannelsControllerSpec.scala <br>
+generated-test/forms/SalesChannelsFormProviderSpec.scala <br>
+generated-test/pages/SalesChannelsPageSpec.scala <br>
+migrations/SalesChannels.sh <br>
+
+### Post scaffold actions
+
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+
+run `~./migrate.sh`
+
+Compilation will now be successful and unit tests passing.
+
+### Post migration considerations
 Update validation, Add view model to CYA page, URLs, Navigation
-
