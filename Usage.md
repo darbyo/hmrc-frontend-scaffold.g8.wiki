@@ -55,6 +55,8 @@ Compilation will now be successful and unit tests passing.
 
 Update messages, update validation, add view model to CYA page, URLs, Navigation
 
+<img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/stringPage.png" alt="string page example" width="550" height="500"/>
+
 ## Yes/No Page
 
 `~g8Scaffold yesNoPage`<br>
@@ -84,6 +86,8 @@ Compilation will now be successful and unit tests passing.
 ### Post migration considerations
 Update messages, add view model to CYA page, URLs, Navigation
 
+<img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/yesNoPage.png" alt="yes/no page example" width="550" height="500"/>
+
 ## Page
 
 `~g8Scaffold page`<br>
@@ -104,6 +108,8 @@ run `~./migrate.sh`
 ### Post migration considerations
 
 Update messages + add content, URL, Navigation
+
+<img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/page.png" alt="page example" width="550" height="500"/>
 
 ## Question Page
 
@@ -139,6 +145,8 @@ Compilation will now be successful and unit tests passing.
 
 ### Post migration considerations
 Update messages, Update validation on fields, Add additional fields, Add view model to CYA page, URLs, Navigation
+
+<img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/questionPage.png" alt="question page example" width="550" height="500"/>
 
 ## Options Page
 
@@ -176,6 +184,7 @@ Compilation will now be successful and unit tests passing.
 
 Add view model to CYA page, URLs, Navigation
 
+<img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/optionsPage.png" alt="options page example" width="550" height="500"/>
 
 ## Int Page
 
@@ -208,6 +217,8 @@ Compilation will now be successful and unit tests passing.
 ###Post migration considerations
 Update messages, Update validationAdd view model to CYA page, URLs, Navigation
 
+<img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/intPage.png" alt="int page example" width="550" height="500"/>
+
 ## Date Page
 `~ g8Scaffold DatePage`<br>
 `~ className [MyNewPage]: FirstSale`<br>
@@ -235,6 +246,8 @@ Compilation will now be successful and unit tests passing.
 
 ### Post migration considerations
 Update messages, update validation, add view model to CYA page, URLs, Navigation
+
+<img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/datePage.png" alt="date page example" width="550" height="500"/>
 
 ## CheckBox Page
 
@@ -269,3 +282,5 @@ Compilation will now be successful and unit tests passing.
 
 ### Post migration considerations
 Update validation, Add view model to CYA page, URLs, Navigation
+
+<img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/checkboxPage.png" alt="checkbox page example" width="550" height="500"/>
