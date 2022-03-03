@@ -1,10 +1,5 @@
-# Before you start
-
-Please drop by our [Slack channel](https://hmrcdigital.slack.com/archives/team-scaffolders) to say hi and see if we can offer you any support or guidance (requires an HMRC slack account).
-
-You will need to have sbt version 0.13.13 or later installed.
-
 # Creating a new service
+
 To create a new service *locally*:
 * Run `sbt new hmrc/hmrc-frontend-scaffold.g8` and supply a name, e.g. _example-frontend_.
 * `cd` into the new directory, e.g. `cd example-frontend`
