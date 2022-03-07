@@ -28,7 +28,44 @@ While the SessionRepository typically has the following functionality:
 
 ### Usage and examples
 
-The standard usage pattern for working with a SessionRepository and UserAnswers is to store the UserAnswers data inside the request that is passed around to all controllers. The UserAnswers object is created at the point in which a user [begins their journey](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/SoldGoodsFromNiController.scala#L64) and then is updated as part of the submission method from every controller that stores users answers data, as per [this](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/NetValueOfSalesFromEuController.scala#L73-L74) example. The UsersAnswers data should be removed from the SessionRepository both through TTL expiry, or whenever the data is not needed an [example](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/CheckYourAnswersController.scala#L345-L346) is successful submission of their journey. 
+The standard usage pattern for working with a SessionRepository and UserAnswers is to store the UserAnswers data inside the request that is passed around to all controllers. The UserAnswers object is created at the point in which a user begins their journey:
+```scala
+for {
+   updatedAnswers <- Future.fromTry(
+      request.userAnswers.getOrElse(
+         UserAnswers(
+            userId = request.userId,
+            lastUpdated = Instant.now(clock)
+         )
+      ).set(ExamplePage, value))
+   _ <- cc.sessionRepository.set(updatedAnswers)
+} yield {...}
+```
+and then is updated as part of the submission method from every controller that stores users answers data:
+``` scala
+def onSubmit(): Action[AnyContent] = cc.authAndGetData.async {
+   implicit request =>
+      
+   val form = ???
+   form.bindFromRequest().fold(
+   formWithErrors => ???,
+   value =>
+      for {
+         updatedAnswers <- Future.fromTry(
+            request.userAnswers.set(ExamplePage, value)
+         )
+         _ <- cc.sessionRepository.set(updatedAnswers)
+      } yield Redirect(...)      
+   )
+}
+```
+Finally the UsersAnswers data should be removed from the SessionRepository both through TTL expiry, or whenever the data is no longer needed, such as successful submission of their journey:
+
+```scala
+for {
+   _ <- cc.sessionRepository.clear(request.userId)
+} yield {...}
+```
 
 It is also common to have a [DataRequiredAction](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/actions/DataRequiredAction.scala), this is added to controllers that require the userAnswers object to exist in the request already, before they can interact with it.
 
