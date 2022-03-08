@@ -1,6 +1,6 @@
 # Patterns
 
-This page will provide an overview of some of the patterns that a scaffolded project can help you to implement. These patterns may be able to provide the answer to some problems that you have been trying to solve. 
+Common patterns that can be used when building Scala/Play services. These patterns may be able to provide the answer to some problems that you have been trying to solve. 
 
 ## Navigator and Check Mode(s)
 
