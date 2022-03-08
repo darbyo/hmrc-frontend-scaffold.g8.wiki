@@ -193,13 +193,7 @@ def stringsWithMaxLength(maxLength: Int): Gen[String] =
 
 Shrinking is the process a property based testing framework uses to find the _minimum_ or _simplest_ value required to cause a failure. Often when using generators the value that first failed can be fairly large or complex. Finding the initial failing case may have required tens or hundreds of attempts, and may contain irrelevant information making it harder to debug. The framework will attempt to reduce that data set through shrinking. This is done by attempting to reduce the generators back towards their own zero point. For example, integers shrink towards 0, Lists shrink towards empty list etc... But this can also be configured if needed.
 
-
-## FormBuilders
-
-## Back button or links
-
-## Statelessness and handling unexpected requests
+## Views/View models (CYA)
 
 ## Cleanup, maintaining data in consistent states
 
-## Views/View models (CYA)
