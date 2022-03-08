@@ -155,7 +155,44 @@ for {
 
 It is also common to have a [DataRequiredAction](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/actions/DataRequiredAction.scala), this is added to controllers that require the userAnswers object to exist in the request already, before they can interact with it.
 
-## Generator driven tests
+## Property based testing
+
+Property based testing is based around the idea of testing a 'property' of a piece of functionality. Where a property is a high-level specification of behaviour that should hold true for a range of inputs. Instead of writing tests with manually created examples, a property-based test defines the range/type(s) of inputs it needs for which the property should always remain the same.
+
+As per [ScalaTest documentation](https://www.scalatest.org/user_guide/property_based_testing), properties are specified as functions and the data points used to check properties which can be supplied by either tables or generators. Generator-driven property checks are the most common way of writing property based tests on MDTP - performed via use of the [ScalaCheck](https://scalacheck.org/) library.
+
+### Usage and examples
+
+The most common way for writing a property based test is by using the `Prop.forall` method. Note: in the example below, no `Generator` is required as a parameter to the function as generators for Int are provided implicitly by `Arbitrary`.
+```scala
+forAll { (n: Int) =>
+   // Add assertion here
+}
+```
+We can however, do something even more useful such as creating our own generators for scenarios where we need more than the basic generators. In the below example we don't just want any arbitrary Int, but one below a certain value we can use `suchThat` to constrain the values: 
+```scala
+def intsBelowValue(value: Int): Gen[Int] = {
+   arbitrary[Int] suchThat(_ < value)
+}
+
+forAll(intsBelowValue(10000) -> "intBelowMin") {
+   number: Int =>
+      // Add assertion here
+}
+```
+Or we could use methods such as `choose` and `listOfN`(there are many more) to provide even more specific values. The below example we create a string with a maximum length:
+```scala
+def stringsWithMaxLength(maxLength: Int): Gen[String] =
+   for {
+      length <- choose(1, maxLength)
+      chars <- listOfN(length, arbitrary[Char])
+   } yield chars.mkString
+```
+
+### Shrinking
+
+Shrinking is the process a property based testing framework uses to find the _minimum_ or _simplest_ value required to cause a failure. Often when using generators the value that first failed can be fairly large or complex. Finding the initial failing case may have required tens or hundreds of attempts, and may contain irrelevant information making it harder to debug. The framework will attempt to reduce that data set through shrinking. This is done by attempting to reduce the generators back towards their own zero point. For example, integers shrink towards 0, Lists shrink towards empty list etc... But this can also be configured if needed.
+
 
 ## FormBuilders
 
