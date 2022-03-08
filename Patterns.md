@@ -4,9 +4,11 @@ Common patterns that can be used when building Scala/Play services. These patter
 
 ## Navigator and Check Mode(s)
 
-The Navigator and CheckMode patterns go hand-in-hand for managing routing around an application. This approach uses a single class for handling all routing logic, as opposed to having it directly in controllers. An advantage of doing it this way is that it is easier to isolate and test the navigation behaviour, whilst not having to test additional logic from the controller - which is likely already handling multiple pieces of functionality. It is also often easier to read and understand the journey and flow through the application when you can see it in one place, as opposed to having to open multiple controllers to find where they route. CheckMode is used to facilitate the pattern of wanting to route somewhere different from a page, in a scenario where you have navigated to it from the CheckYourAnswers
+The Navigator and CheckMode patterns go hand-in-hand for managing routing around an application. This approach uses a single class for handling all routing logic, as opposed to having it directly in controllers. An advantage of doing it this way is that it is easier to isolate and test the navigation behaviour, whilst not having to test additional logic from the controller - which is likely already handling multiple pieces of functionality. It is also often easier to read and understand the journey and flow through the application when you can see it in one place, as opposed to having to open multiple controllers to find where they route.
 
-One thing that _must_ be considered is that this can become an anti-pattern very quickly, if used for large services with complex routing. You will end up with one huge file, with multiple branches and likely have high cyclomatic complexity. An alternative to a Navigator can be Page-based navigation (see below).
+CheckMode is used to facilitate the requirement of wanting to route from a page, when you have navigated to it from the CheckYourAnswers page. Often, if there is no related downstream information, the routing in CheckMode will simply take you back to the CheckYourAnswers page, this allows users to go back and edit a single value in the journey and return without the need to go through the entire journey.
+
+One thing that _must_ be considered is that this can become an anti-pattern very quickly, if used for large services with complex routing. You will end up with one huge file (and a bigger test file), with multiple branches and likely have high cyclomatic complexity. An alternative to a Navigator can be Page-based navigation (see below).
 
 ### Functionality
 
@@ -17,7 +19,7 @@ The Navigator typically has the following functionality:
 
 ### Usage and examples
 
-The `nextPage` method generally will look as per the below example. This is pretty simple in the fact that it takes all of the information required to work out routing for a specific page and then proxies through to the correct routeMap based on the mode.  
+The `nextPage` method will generally look like the below example. This takes all of the information required to work out routing for a specific page and then proxies through to the correct routeMap based on the mode.  
 ```scala
 def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call =
    mode match {
@@ -28,7 +30,7 @@ def nextPage(page: Page, mode: Mode, userAnswers: UserAnswers): Call =
    }
 ```
 
-The routeMap will then do one of two things, for simple routing it will just return the relevant call based on the page in question. For more complex routing, that changes based on the `UserAnswers` it will call to a private method to handle this logic.
+The routeMap will then do one of two things, for simple routing it will return the relevant call based on the page in question. For more complex routing, that changes based on the `UserAnswers`, it will call to a private method to handle this logic.
 ```scala
 private val normalRoutes: Page => UserAnswers => Call = {
    case SimplePage         => _ => routes.SimpleRoutingController.onPageLoad(NormalMode)
@@ -46,7 +48,7 @@ private def complexRoute(answers: UserAnswers): Call = {
 ```
 ### Page-based navigation
 
-Page-based navigation is a very similar approach to the navigator, however the routing methods are created within the context of a `Page` and not a global `Navigator` that handles it all. 
+with Page-based navigation the routing methods are created within the context of a `Page` and not a global `Navigator`. 
 
 The general usage pattern for this scenario is a simple trait named Page, that all PageObjects extend. This gives all pages a `navigate` method that can be called from controller's submit methods. The Page trait has `navigateInNormalMode` and `navigateInCheckMode` methods, by default these throw `NotImplementedError`s to force the developer not to forget to implement them.
 
@@ -54,8 +56,8 @@ The general usage pattern for this scenario is a simple trait named Page, that a
 trait Page {
 
   def navigate(mode: Mode, answers: UserAnswers): Call = mode match {
-    case NormalMode        => navigateInNormalMode(answers)
-    case CheckMode         => navigateInCheckMode(answers)
+    case NormalMode => navigateInNormalMode(answers)
+    case CheckMode  => navigateInCheckMode(answers)
   }
 
   protected def navigateInNormalMode(answers: UserAnswers): Call =
@@ -88,19 +90,17 @@ override protected def navigateInCheckMode(answers: UserAnswers): Call =
    }  
 ```
 
-
-
 ## UserAnswers
 
 UserAnswers is a data model, used typically by a SessionRepository, for storing all of the information a user has entered in their journey. It uses a `JsObject` to allow an iterative approach to adding, removing or editing values in the Json with minimal rework to the structure of the overall data model. The SessionRepository is an implementation of a [PlayMongoRepository](https://github.com/hmrc/hmrc-mongo/blob/main/hmrc-mongo-play-28/src/main/scala/uk/gov/hmrc/mongo/play/json/PlayMongoRepository.scala) from [hmrc-mongo](https://github.com/hmrc/hmrc-mongo) that allows you to interact with a mongoDB collection containing UserAnswers.
 
-For the purpose of this documentation the following examples of [UserAnswers](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/models/UserAnswers.scala) and [SessionRepository](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/repositories/SessionRepository.scala) will be used and referenced below.
+See examples of [UserAnswers](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/models/UserAnswers.scala) and [SessionRepository](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/repositories/SessionRepository.scala).
 
 ### Functionality
 
 The UserAnswers case class typically has the following functionality:
 
-* An Index, or values which can be used to create an Index, which is used to identify a record
+* An Index, or values from which an Index can be created
 * `data: JsObject = Json.obj()` - a variable to store the data that a user has entered
 * `lastUpdated: Instant = Instant.now` - a variable used for TTL
 * `get`, `set` and `remove` for editing the Json in the `data` variable
