@@ -234,10 +234,10 @@ Does you business have a website? Yes
    -> What is your website address? www.example-website.com
 ```
 
-test
+This scenario we have 2 questions, where if answered yes we would ask one more question for each. We want to be able to validate that if the user has said yes to either of the questions then the subsequent question should be answered. For this scenario we are using a ValidatedNec (NonEmptyChain), this guarantees at least one element will be present, this makes sense because if we do end up on the 'left' of the validated then we should logically have at least one error. In a case when there are multiple errors then we will get them all. 
 
 ```scala
-type ValidationResult[A] = ValidatedNec[ValidationError, A]
+type ValidationResult[A] = ValidatedNec[ValidationError, A] //This is the same as Validated[NonEmptyChain[ValidationError], A]
 
 def fromUserAnswers(answers: UserAnswers): ValidationResult[BusinessSalesRequest] =
     (
@@ -262,3 +262,4 @@ private def validateBusinessSales(answers: UserAnswers): ValidationResult[Option
 private def validatewebsite(answers: UserAnswers) = ???
 ```
 
+This type of validation becomes very useful when we need to resolve the issues, as we know what all of the errors are, so we could use this information then then redirect a user back down a journey to fill-in or correct the problems
