@@ -195,5 +195,70 @@ Shrinking is the process a property based testing framework uses to find the _mi
 
 ## Views/View models (CYA)
 
-## Cleanup, maintaining data in consistent states
+
+## Maintaining data in consistent states
+
+Data management within a user journey is a critically important aspect to writing a web application suitable for MDTP and extra consideration should be taken as there are some scenarios where data _can_ get a little bit inconsistent. The first common problem is through user behaviour and it related to dependent data. 
+
+### Cleanup
+
+```
+Did your business make sales? Yes
+   -> What is the total value of those sales? £1000
+---
+Did your business make sales? No
+```
+
+Above is an example of dependent data, in this example there is the initial question about a business making sales. If the user says yes then we require more info. Where as if they say no, we don't. This can cause is problems when we get to submission of data in two ways. Firstly, imagine a user has said yes to the first question then answered all the questions and arrived at the Check Your Answers page. The user could go back and change their answer from yes to no and because of the way `UserAnswers` is structured then all of the dependent, downstream data would still exist, but we would no longer want to submit this as it is not relevant. This brings in the `cleanUp` method which should be called upon changing the answer, this would delete downstream data:
+
+```scala
+override def cleanup(value: Option[Boolean], userAnswers: UserAnswers): Try[UserAnswers] = {
+    value match {
+      case Some(false) => userAnswers.remove(SalesQuery)
+      case _ => super.cleanup(value, userAnswers)
+    }
+  }
+```
+
+The other way information can become inconsistent is if the user goes to edit their answer to the first question, but this time changes it from no to yes and submits. When they arrive at the first dependant info question they change their mind and click back a couple of times to arrive at the Check Your Answers page. But the answer to the first question is now yes and we have no dependant data. One way we can check these data models is with [Cats](https://typelevel.org/cats/datatypes/validated.html) `Validated`. (Below)
+
+### Validated
+
+[Cats](https://typelevel.org/cats/datatypes/validated.html) `Validated` is a type that looks a bit like an 'Either', this allows us to collect errors and the left or our valid output on the right. For more low-level information on how `Validated` works, see [Michael Wolfendale](https://github.com/wolfendale)'s blog post on [Data validation with cats](https://wolfendale.github.io/scala/cats/2021/01/27/data-validation-with-cats/). See below for an example of how it can be used in a service fit for MDTP.
+
+
+```
+Did your business make sales? Yes
+   -> What is the total value of those sales? £1000
+Does you business have a website? Yes
+   -> What is your website address? www.example-website.com
+```
+
+test
+
+```scala
+type ValidationResult[A] = ValidatedNec[ValidationError, A]
+
+def fromUserAnswers(answers: UserAnswers): ValidationResult[BusinessSalesRequest] =
+    (
+      validateBusinessSales(answers),
+      validateWebsite(answers)
+    ).mapN(
+      (validBusinessSales, validWebsite) =>
+        BusinessSalesRequest(validBusinessSales, validWebsite)
+    )
+
+private def validateBusinessSales(answers: UserAnswers): ValidationResult[Option[Double]] =
+   answers.get(BusinessSalesPage) match {
+      case Some(true) =>
+         answers.get(BusinessSalesAmountPage) match {
+            case Some(value) => Some(value).validNec
+            case None        => DataMissingError(BusinessSalesAmountPage).invalidNec
+         }
+      case Some(false) => None.validNec
+      case None        => DataMissingError(SoldGoodsFromNiPage).invalidNec
+    }
+
+private def validatewebsite(answers: UserAnswers) = ???
+```
 
