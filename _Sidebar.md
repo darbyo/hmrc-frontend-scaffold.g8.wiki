@@ -1,8 +1,17 @@
 # Contents
 
 ## 1. [Home](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki)
-* [What it is](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki)
+* [Before you start](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#before-you-start)
+* [What is it?](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#what-is-it)
+* [What it isn't](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#what-it-isnt)
+* [Contributing](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#contributing)
+* [License](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#license)
 ## 2. [Patterns](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns)
+* [Navigator and CheckMode](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#navigator-and-check-modes)
+* [UserAnswers](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#useranswers)
+* [Property-based testing](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#property-based-testing)
+* [Maintaining data in consistent states](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#maintaining-data-in-consistent-states)
+* [Views/View models (CYA)](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#viewsview-models-cya)
 ## 3. [Should I use Scaffolds?](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Should-I-use-Scaffolds%3F)
 ## 4. [Usage](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage)
 ## 5. [DRY](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Don't-repeat-yourself-(DRY))
