@@ -14,7 +14,7 @@ To create a new service *via HMRC Jenkins*:
 
 The above options will both create a standard Scala/Play microservice that will have all of the basics that you need to get started including the .g8 directory containing all of the scaffolds available for you to use.
 
-# Adding new pages using scaffolds
+# Using Scaffolds to create new pages
 
 In your service's root directory is a hidden directory `.g8`, which contains all of the scaffolds available for you to use. Each will add a new screen or suite of related screens into your service.
 
