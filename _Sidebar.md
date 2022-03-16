@@ -14,4 +14,7 @@
 * [Views/View models (CYA)](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#viewsview-models-cya)
 ## 3. [Should I use Scaffolds?](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Should-I-use-Scaffolds%3F)
 ## 4. [Usage](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage)
+* [Creating a new service](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage#creating-a-new-service)
+* [Adding Scaffolds to an existing service](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage#adding-scaffolds-to-an-existing-service)
+* [Using Scaffolds to create new pages](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage#using-scaffolds-to-create-new-pages)
 ## 5. [DRY](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Don't-repeat-yourself-(DRY))
