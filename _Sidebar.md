@@ -15,5 +15,6 @@
 ## 3. [Usage](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage)
 * [Creating a new service](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage#creating-a-new-service)
 * [Adding Scaffolds to an existing service](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage#adding-scaffolds-to-an-existing-service)
+* [Adding Scaffolds to an existing service](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage#adding-scaffolds-to-an-existing-service)
 * [Using Scaffolds to create new pages](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Usage#using-scaffolds-to-create-new-pages)
 ## 4. [DRY](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Don't-repeat-yourself-(DRY))
