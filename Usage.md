@@ -16,7 +16,23 @@ The above options will both create a standard Scala/Play microservice that will 
 
 # Adding Scaffolds to an existing service
 
+Scaffolds don't need to be reserved exclusively for services that were created using the scaffold project itself. Any service could have Scaffolds added to the project retrospectively. There are just a few considerations that should be made first. 
 
+## Adding Giter8
+
+If you don't your project doesn't have Scaffolds already its likely that you wont have the `project/scaffold.sbt` file. If you don't you will need to create it and add the below snippet:
+
+```scala
+addSbtPlugin("org.foundweekends.giter8" % "sbt-giter8-scaffold" % "0.11.0")
+```
+
+Once you have the dependency you should be able to run the `g8Scaffold` command in SBT. This is a great starting point, however you will then need some scaffolds in your project that this command will use. This should be added to the `.g8` folder at the route of your project. This is where some consideration needs to be taken about that Scaffolds that can be used.
+
+If your project is built using the same [design patterns](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns) as hmrc-frontend scaffold then you can simply copy and use the .g8 folder from [here](https://github.com/hmrc/hmrc-frontend-scaffold.g8/tree/main/src/main/scaffolds).
+
+But that chances are that if the project has no prior knowledge to Scaffolds, then it will be written differently. You can still make this work! but you will have to make the Scaffolds from scratch (See below).
+
+The final part of adding Scaffolds to an exist project is to add the `migrate.sh` script to the route of the project which can be copied from [here](https://github.com/hmrc/hmrc-frontend-scaffold.g8/blob/main/src/main/g8/migrate.sh).
 
 # Using Scaffolds to create new pages
 
