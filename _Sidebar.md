@@ -26,3 +26,4 @@
 * [Maintaining data in consistent states](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#maintaining-data-in-consistent-states)
 * [Views/View models (CYA)](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#viewsview-models-cya)
 ## 5. [Don't repeat yourself](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Don't-repeat-yourself-(DRY))
+## 6. [Development approach](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Development-approach)
