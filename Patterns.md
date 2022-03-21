@@ -191,10 +191,13 @@ def stringsWithMaxLength(maxLength: Int): Gen[String] =
 
 ### Shrinking
 
-Shrinking is the process a property based testing framework uses to find the _minimum_ or _simplest_ value required to cause a failure. Often when using generators the value that first failed can be fairly large or complex. Finding the initial failing case may have required tens or hundreds of attempts, and may contain irrelevant information making it harder to debug. The framework will attempt to reduce that data set through shrinking. This is done by attempting to reduce the generators back towards their own zero point. For example, integers shrink towards 0, Lists shrink towards empty list etc... But this can also be configured if needed.
+Shrinking is the process a property based testing framework uses to find the _minimum_ or _simplest_ value required to cause a failure. Often when using generators the value that first failed can be fairly large or complex. Finding the initial failing case may have required tens or hundreds of attempts, and may contain irrelevant information. The framework will attempt to reduce that data set through shrinking. This is done by attempting to reduce the generators back towards their own zero point. For example, integers shrink towards 0, Lists shrink towards empty list etc...
 
-## Views/View models (CYA)
+Often this can make things hard to understand or debug as it is not always explicitly obvious to the developer what is happening. We can configure to disable shrinking using the below snippet in your test file.
 
+```scala
+implicit def dontShrink[A]: Shrink[A] = Shrink.shrinkAny
+```
 
 ## Maintaining data in consistent states
 
@@ -263,3 +266,29 @@ private def validatewebsite(answers: UserAnswers) = ???
 ```
 
 This type of validation becomes very useful when we need to resolve the issues, as we know what all of the errors are, so we could use this information then then redirect a user back down a journey to fill-in or correct the problems
+
+## View & View models
+
+Twirl is notoriously bad for handling logic, it's hard to read and hard to test and for that reason it is best practice to keep as much logic as possible out of the the views and make that the responsibility of the controller.
+
+Occasionally, it is necessary to have a complex view, that perhaps could require some intelligent logic, such as a 'Check Your Answers (CYA)' or dashboard-style home page and there are a few ways to deal with this. The first way is simply to have multiple views that could be rendered by the same controller under some different circumstances. The other commonly used pattern is to create a view model to is created within the controller and then passed as a parameter to the view. 
+
+The most common example of this, which you get by default with the scaffolds, [summary lists](https://github.com/hmrc/hmrc-frontend-scaffold.g8/blob/main/src/main/g8/app/viewmodels/govuk/SummaryListFluency.scala) for CYA pages. 
+
+```scala
+def row(answers: UserAnswers)(implicit messages: Messages): Option[SummaryListRow] =
+   answers.get(HowManyEmployeesPage).map {
+      answer =>
+
+        SummaryListRowViewModel(
+          key     = "howManyEmployees.checkYourAnswersLabel",
+          value   = ValueViewModel(answer.toString),
+          actions = Seq(
+            ActionItemViewModel("site.change", routes.HowManyEmployeesController.onPageLoad(CheckMode).url)
+              .withVisuallyHiddenText(messages("howManyEmployees.change.hidden"))
+          )
+        )
+    }
+```
+
+CYA (or any summary pages) can get long, so this way means that you can build up a `SummaryListRow` for each individual data item. Which then can all be added to a list and passed to the view, creating a clean and modular build up information as opposed to a large nested structure. 
