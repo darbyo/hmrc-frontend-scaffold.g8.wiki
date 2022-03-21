@@ -33,3 +33,57 @@ If your project is built using the same [design patterns](https://github.com/dar
 But that chances are that if the project has no prior knowledge to Scaffolds, then it will be written differently. You can still make this work! but you will have to make the Scaffolds from scratch (See below).
 
 The final part of adding Scaffolds to an exist project is to add the `migrate.sh` script to the route of the project which can be copied from [here](https://github.com/hmrc/hmrc-frontend-scaffold.g8/blob/main/src/main/g8/migrate.sh).
+
+## Creating scaffolds
+
+Scaffolds should be added to the `.g8` folder at the route of a project. Inside this folder there should be 3 packages and a `default.properties` file. Each of these 4 things have a different function:
+
+* `app` package - contains production code including controllers, forms, models, pages, views and view models
+* `generated-test` package - contains all test code. This is used by the migrate script, where the contents of the package is moved to the `test` package as part of migration
+* `migrations` package - contains the migration shell script for the specific scaffold, which is used during migration to edit existing files in the repo
+* `default.properties` file - contains all of the keys and values that are used as variables within the scaffold. These are the set of questions (an default values) that a user will be asked when using the scaffold
+
+The easiest way to create a scaffold is to create a full working version of a page for which you wish to create a scaffold, for example a simple information page. This page wont have any form or complex input. You would have default property `className = MyNewClass` - which the user could then override. This variable is then replaced everywhere within the code of the scaffold. 
+
+```scala
+class $className$Controller @Inject()(
+                                       override val messagesApi: MessagesApi,
+                                       identify: IdentifierAction,
+                                       getData: DataRetrievalAction,
+                                       requireData: DataRequiredAction,
+                                       val controllerComponents: MessagesControllerComponents,
+                                       view: $className$View
+                                     ) extends FrontendBaseController with I18nSupport {
+
+  def onPageLoad: Action[AnyContent] = (identify andThen getData andThen requireData) {
+    implicit request =>
+      Ok(view())
+  }
+}
+```
+
+```scala
+class $className$ControllerSpec extends SpecBase {
+
+  "$className$ Controller" - {
+
+    "must return OK and the correct view for a GET" in {
+
+      val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
+
+      running(application) {
+        val request = FakeRequest(GET, routes.$className$Controller.onPageLoad().url)
+
+        val result = route(application, request).value
+
+        val view = application.injector.instanceOf[$className$View]
+
+        status(result) mustEqual OK
+        contentAsString(result) mustEqual view()(request, messages(application)).toString
+      }
+    }
+  }
+}
+
+
+```
