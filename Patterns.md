@@ -269,9 +269,9 @@ This type of validation becomes very useful when we need to resolve the issues, 
 
 Twirl is notoriously bad for handling logic, it's hard to read and hard to test and for that reason it is best practice to keep as much logic as possible out of the the views and make that the responsibility of the controller.
 
-Occasionally, it is necessary to have a complex view, that perhaps could require some intelligent logic, such as a 'Check Your Answers (CYA)' or dashboard-style home page and there are a few ways to deal with this. The first way is simply to have multiple views that could be rendered by the same controller under some different circumstances. The other commonly used pattern is to create a view model to is created within the controller and then passed as a parameter to the view. 
+Occasionally, it is necessary to have a complex view, that perhaps could require some intelligent logic, such as a 'Check Your Answers (CYA)' or dashboard-style home page and there are a few ways to deal with this. The first way is simply to have multiple views that could be rendered by the same controller under some different circumstances. The other commonly used pattern is to create a view model that is created within the controller and then passed as a parameter to the view. 
 
-The most common example of this, which you get by default with the scaffolds, [summary lists](https://github.com/hmrc/hmrc-frontend-scaffold.g8/blob/main/src/main/g8/app/viewmodels/govuk/SummaryListFluency.scala) for CYA pages. 
+The most common example of this, which you get by default with the scaffolds, is [summary lists](https://github.com/hmrc/hmrc-frontend-scaffold.g8/blob/main/src/main/g8/app/viewmodels/govuk/SummaryListFluency.scala) for CYA pages. 
 
 ```scala
 def row(answers: UserAnswers)(implicit messages: Messages): Option[SummaryListRow] =
