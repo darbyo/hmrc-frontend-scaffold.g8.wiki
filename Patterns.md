@@ -1,8 +1,6 @@
-# Patterns
-
 Common patterns that can be used when building Scala/Play services. These patterns may be able to provide the answer to some problems that you have been trying to solve. 
 
-## Navigator and Check Mode(s)
+# Navigator and Check Mode(s)
 
 The Navigator and CheckMode patterns go hand-in-hand for managing routing around an application. This approach uses a single class for handling all routing logic, as opposed to having it directly in controllers. An advantage of doing it this way is that it is easier to isolate and test the navigation behaviour, whilst not having to test additional logic from the controller - which is likely already handling multiple pieces of functionality. It is also often easier to read and understand the journey and flow through the application when you can see it in one place, as opposed to having to open multiple controllers to find where they route.
 
@@ -10,14 +8,14 @@ CheckMode is used to facilitate the requirement of wanting to route from a page,
 
 One thing that _must_ be considered is that this can become an anti-pattern very quickly, if used for large services with complex routing. You will end up with one huge file (and a bigger test file), with multiple branches and likely have high cyclomatic complexity. An alternative to a Navigator can be Page-based navigation (see below).
 
-### Functionality
+## Functionality
 
 The Navigator typically has the following functionality:
 
 * Normal and CheckMode routes map - functions that store the appropriate routing location for a given page
 * `nextPage` - the method called from all controller's submit methods. Taking a `Page`, `Mode` and `UserAnswers` and proxying through to the relevant routes map
 
-### Usage and examples
+## Usage and examples
 
 The `nextPage` method will generally look like the below example. This takes all of the information required to work out routing for a specific page and then proxies through to the correct routeMap based on the mode.  
 ```scala
@@ -46,7 +44,7 @@ private def complexRoute(answers: UserAnswers): Call = {
     }
   }
 ```
-### Page-based navigation
+## Page-based navigation
 
 with Page-based navigation the routing methods are created within the context of a `Page` and not a global `Navigator`. 
 
@@ -90,13 +88,13 @@ override protected def navigateInCheckMode(answers: UserAnswers): Call =
    }  
 ```
 
-## UserAnswers
+# UserAnswers
 
 UserAnswers is a data model, used typically by a SessionRepository, for storing all of the information a user has entered in their journey. It uses a `JsObject` to allow an iterative approach to adding, removing or editing values in the Json with minimal rework to the structure of the overall data model. The SessionRepository is an implementation of a [PlayMongoRepository](https://github.com/hmrc/hmrc-mongo/blob/main/hmrc-mongo-play-28/src/main/scala/uk/gov/hmrc/mongo/play/json/PlayMongoRepository.scala) from [hmrc-mongo](https://github.com/hmrc/hmrc-mongo) that allows you to interact with a mongoDB collection containing UserAnswers.
 
 See examples of [UserAnswers](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/models/UserAnswers.scala) and [SessionRepository](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/repositories/SessionRepository.scala).
 
-### Functionality
+## Functionality
 
 The UserAnswers case class typically has the following functionality:
 
@@ -112,7 +110,7 @@ While the SessionRepository typically has the following functionality:
 * `keepAlive` - a method to update the lastUpdated field on a document
 * `get`, `set` and `clear`  - methods for interacting with the mongo collection
 
-### Usage and examples
+## Usage and examples
 
 The standard usage pattern for working with a SessionRepository and UserAnswers is to store the UserAnswers data inside the request that is passed around to all controllers. The UserAnswers object is created at the point in which a user begins their journey:
 ```scala
@@ -155,13 +153,13 @@ for {
 
 It is also common to have a [DataRequiredAction](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/actions/DataRequiredAction.scala), this is added to controllers that require the userAnswers object to exist in the request already, before they can interact with it.
 
-## Property based testing
+# Property based testing
 
 Property based testing is based around the idea of testing a 'property' of a piece of functionality. Where a property is a high-level specification of behaviour that should hold true for a range of inputs. Instead of writing tests with manually created examples, a property-based test defines the range/type(s) of inputs it needs for which the property should always remain the same.
 
 As per [ScalaTest documentation](https://www.scalatest.org/user_guide/property_based_testing), properties are specified as functions and the data points used to check properties which can be supplied by either tables or generators. Generator-driven property checks are the most common way of writing property based tests on MDTP - performed via use of the [ScalaCheck](https://scalacheck.org/) library.
 
-### Usage and examples
+## Usage and examples
 
 The most common way for writing a property based test is by using the `Prop.forall` method. Note: in the example below, no `Generator` is required as a parameter to the function as generators for Int are provided implicitly by `Arbitrary`.
 ```scala
@@ -189,7 +187,7 @@ def stringsWithMaxLength(maxLength: Int): Gen[String] =
    } yield chars.mkString
 ```
 
-### Shrinking
+## Shrinking
 
 Shrinking is the process a property based testing framework uses to find the _minimum_ or _simplest_ value required to cause a failure. Often when using generators the value that first failed can be fairly large or complex. Finding the initial failing case may have required tens or hundreds of attempts, and may contain irrelevant information. The framework will attempt to reduce that data set through shrinking. This is done by attempting to reduce the generators back towards their own zero point. For example, integers shrink towards 0, Lists shrink towards empty list etc...
 
@@ -199,11 +197,11 @@ Often this can make things hard to understand or debug as it is not always expli
 implicit def dontShrink[A]: Shrink[A] = Shrink.shrinkAny
 ```
 
-## Maintaining data in consistent states
+# Maintaining data in consistent states
 
 Data management within a user journey is a critically important aspect to writing a web application suitable for MDTP and extra consideration should be taken as there are some scenarios where data _can_ get a little bit inconsistent. The first common problem is through user behaviour and it related to dependent data. 
 
-### Cleanup
+## Cleanup
 
 ```
 Did your business make sales? Yes
@@ -225,7 +223,7 @@ override def cleanup(value: Option[Boolean], userAnswers: UserAnswers): Try[User
 
 The other way information can become inconsistent is if the user goes to edit their answer to the first question, but this time changes it from no to yes and submits. When they arrive at the first dependant info question they change their mind and click back a couple of times to arrive at the Check Your Answers page. But the answer to the first question is now yes and we have no dependant data. One way we can check these data models is with [Cats](https://typelevel.org/cats/datatypes/validated.html) `Validated`. (Below)
 
-### Validated
+## Validated
 
 [Cats](https://typelevel.org/cats/datatypes/validated.html) `Validated` is a type that looks a bit like an 'Either', this allows us to collect errors and the left or our valid output on the right. For more low-level information on how `Validated` works, see [Michael Wolfendale](https://github.com/wolfendale)'s blog post on [Data validation with cats](https://wolfendale.github.io/scala/cats/2021/01/27/data-validation-with-cats/). See below for an example of how it can be used in a service fit for MDTP.
 
@@ -267,7 +265,7 @@ private def validatewebsite(answers: UserAnswers) = ???
 
 This type of validation becomes very useful when we need to resolve the issues, as we know what all of the errors are, so we could use this information then then redirect a user back down a journey to fill-in or correct the problems
 
-## View & View models
+# View & View models
 
 Twirl is notoriously bad for handling logic, it's hard to read and hard to test and for that reason it is best practice to keep as much logic as possible out of the the views and make that the responsibility of the controller.
 
