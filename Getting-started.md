@@ -18,44 +18,48 @@ The above options will both create a standard Scala/Play microservice that will 
 
 # Adding Scaffolds to an existing service
 
-Scaffolds don't need to be reserved exclusively for services that were created using the scaffold project itself. Any service could have Scaffolds added to the project retrospectively. There are just a few considerations that should be made first. 
+Scaffolds aren't reserved exclusively for services that were created using the hmrc-frontend-scaffold itself, any service can have Scaffolds added to the project retrospectively. There are just a few considerations that should be made first. 
 
 ## Adding Giter8
 
-If you don't your project doesn't have Scaffolds already its likely that you wont have the `project/scaffold.sbt` file. If you don't you will need to create it and add the below snippet:
+If your project doesn't have Scaffolds already it's likely that you wont have the `project/scaffold.sbt` file. If you don't you will need to create it and add the below snippet:
 
 ```scala
 addSbtPlugin("org.foundweekends.giter8" % "sbt-giter8-scaffold" % "0.11.0")
 ```
 
-Once you have the dependency you should be able to run the `g8Scaffold` command in SBT. This is a great starting point, however you will then need some scaffolds in your project that this command will use. This should be added to the `.g8` folder at the route of your project. This is where some consideration needs to be taken about that Scaffolds that can be used.
+The latest version can be found [here](http://www.foundweekends.org/giter8/scaffolding.html).
 
-If your project is built using the same [design patterns](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns) as hmrc-frontend scaffold then you can simply copy and use the .g8 folder from [here](https://github.com/hmrc/hmrc-frontend-scaffold.g8/tree/main/src/main/scaffolds).
+Once you have the dependency, you should be able to run the `g8Scaffold` command in SBT. This is a great starting point, however you will then need some scaffolds in your project that giter8 can use. These should be added to the `.g8` folder at the route of your project. 
 
-But that chances are that if the project has no prior knowledge to Scaffolds, then it will be written differently. You can still make this work! but you will have to make the Scaffolds from scratch (See below).
+If your project is built using the same [design patterns](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns) as hmrc-frontend-scaffold then you can simply copy and use the .g8 folder from [here](https://github.com/hmrc/hmrc-frontend-scaffold.g8/tree/main/src/main/scaffolds).
+
+But that chances are that if the project has no prior knowledge to Scaffolds, then it will be written differently. You can still make this work, but you will have to make the Scaffolds from scratch (See below).
 
 The final part of adding Scaffolds to an exist project is to add the `migrate.sh` script to the route of the project which can be copied from [here](https://github.com/hmrc/hmrc-frontend-scaffold.g8/blob/main/src/main/g8/migrate.sh).
 
-## Creating scaffolds
+## Creating scaffolds from scratch
 
-Scaffolds should be added to the `.g8` folder at the route of a project. Inside this folder there should be 3 packages and a `default.properties` file. Each of these 4 things have a different function:
+Scaffolds should be added to the `.g8` folder at the route of a project. Inside this folder there should be 3 packages and a `default.properties` file, each of these have a different function:
 
 * `app` package - contains production code including controllers, forms, models, pages, views and view models
 * `generated-test` package - contains all test code. This is used by the migrate script, where the contents of the package is moved to the `test` package as part of migration
 * `migrations` package - contains the migration shell script for the specific scaffold, which is used during migration to edit existing files in the repo
 * `default.properties` file - contains all of the keys and values that are used as variables within the scaffold. These are the set of questions (an default values) that a user will be asked when using the scaffold
 
-The easiest way to create a scaffold is to create a full working version of a page for which you wish to create a scaffold, for example a simple information page. This page wont have any form or complex input. You would have default property `className = MyNewClass` - which the user could then override. This variable is then replaced everywhere within the code of the scaffold. 
+All of the above scaffold code will be added to your project when a scaffold runs. Input parameters are provided by the user via the `default.properties` file, these parameters are then used throughout the scaffold code, to create a version of the code specific to the user-defined scenario. 
+
+The easiest way to create a scaffold is to create a full working version of a page for which you wish to create a scaffold. For example a simple information page. This page wont have any form or complex input. You would have default property `className = MyNewClass` - which the user could then override. This variable is then replaced everywhere within the code of the scaffold. 
 
 ```scala
 class $className$Controller @Inject()(
-                                       override val messagesApi: MessagesApi,
-                                       identify: IdentifierAction,
-                                       getData: DataRetrievalAction,
-                                       requireData: DataRequiredAction,
-                                       val controllerComponents: MessagesControllerComponents,
-                                       view: $className$View
-                                     ) extends FrontendBaseController with I18nSupport {
+   override val messagesApi: MessagesApi,
+   identify: IdentifierAction,
+   getData: DataRetrievalAction,
+   requireData: DataRequiredAction,
+   val controllerComponents: MessagesControllerComponents,
+   view: $className$View
+) extends FrontendBaseController with I18nSupport {
 
   def onPageLoad: Action[AnyContent] = (identify andThen getData andThen requireData) {
     implicit request =>
@@ -63,6 +67,10 @@ class $className$Controller @Inject()(
   }
 }
 ```
+
+In the above code example, we shall imagine the developer is trying to create a page to display bank holiday dates. When the scaffold runs and  the developer is prompted to fill in the properties, they will enter 'BankHolidays' as the class name. The code above will substitute this variable every where there is reference to it with a `$className$`. When the code is created the overall code will have snippets such as `class BankHolidaysController` and `view: BankHolidaysView`.
+
+The same thing happens in the tests as can be seen in the snippet below. So all the developer will have had to enter is the className and a full controller, view, tests and all relevant files will be created. 
 
 ```scala
 class $className$ControllerSpec extends SpecBase {
@@ -86,6 +94,4 @@ class $className$ControllerSpec extends SpecBase {
     }
   }
 }
-
-
 ```
