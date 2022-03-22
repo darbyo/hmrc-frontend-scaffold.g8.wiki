@@ -2,9 +2,11 @@
 
 In your service's root directory is a hidden directory `.g8`, which contains all of the scaffolds available for you to use. Each will add a new screen or suite of related screens into your service.
 
-To use a scaffold, run `sbt` in interactive mode and issue the command `g8Scaffold scaffoldName`, e.g. `g8Scaffold yesNoPage`.  The scaffold will ask you for some inputs, and create some new files (e.g. the `yesNoPage` scaffold will create a controller, view, and some specs). 
+The steps to run a scaffold are as follows:
 
-After you have used the scaffold to create the additional files that are needed, there is one more step. As g8 scaffolds do not have the ability to edit files (they can only create new ones), there is a separate migration script for all of the scaffolds. This is to be executed after the scaffold has ran. To do this, exit out of `sbt` and run the bash script `migrate.sh` in the root directory of your service.  This will modify some existing files in the service to add additional detail such as routes and messages.
+1. Run the the scaffold - run `sbt` in interactive mode and issue the command `g8Scaffold scaffoldName`, e.g. `g8Scaffold yesNoPage`.  The scaffold will ask you for some inputs and then create the new files required for the page that is being scaffolded - including controller, view, model, form, any relevant tests files and more. 
+
+2. Migrating - after you have used the scaffold to create new files that are needed, you need to `migrate' the scaffold. As g8 scaffolds do not have the ability to edit files (they can only create new ones), there is a separate migration script for all of the scaffolds. This is to be executed after the scaffold has ran. To do this, exit out of `sbt` and run the bash script `migrate.sh` in the root directory of your service. This will modify some existing files in the service to add additional detail such as routes and messages.
 
 See below for individual examples for each scaffold type...
 
@@ -29,7 +31,7 @@ migrations/BusinessName.sh <br>
 
 ### Post scaffold actions
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have not yet been added to app.routes.
 
 run `~./migrate.sh`
 
@@ -61,13 +63,14 @@ migrations/DoesBusinessMakeSales.sh <br>
 
 ### Post scaffold actions
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have not yet been added to app.routes.
 
 run `~./migrate.sh`
 
 Compilation will now be successful and unit tests passing.
 
 ### Post migration considerations
+
 Update messages, add view model to CYA page, URLs, Navigation
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/yesNoPage.png" alt="yes/no page example" width="550" height="500"/>
@@ -121,13 +124,14 @@ Compile errors until adding routes etc…
 
 ### Post scaffold actions
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have not yet been added to app.routes.
 
 run `~./migrate.sh`
 
 Compilation will now be successful and unit tests passing.
 
 ### Post migration considerations
+
 Update messages, Update validation on fields, Add additional fields, Add view model to CYA page, URLs, Navigation
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/questionPage.png" alt="question page example" width="550" height="500"/>
@@ -158,7 +162,7 @@ migrations/PlaceOfBusiness.sh <br>
 
 ### Post scaffold actions
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have not yet been added to app.routes.
 
 run `~./migrate.sh`
 
@@ -192,13 +196,14 @@ migrations/HowManyEmployees.sh <br>
 
 ### Post scaffold actions
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to app.routes.
 
 run `~./migrate.sh`
 
 Compilation will now be successful and unit tests passing.
 
 ###Post migration considerations
+
 Update messages, Update validationAdd view model to CYA page, URLs, Navigation
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/intPage.png" alt="int page example" width="550" height="500"/>
@@ -222,7 +227,7 @@ migrations/FirstSale.sh <br>
 
 ### Post scaffold actions
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to app.routes.
 
 run `~./migrate.sh`
 
@@ -258,7 +263,7 @@ migrations/SalesChannels.sh <br>
 
 ### Post scaffold actions
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to to app.routes.
+You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to app.routes.
 
 run `~./migrate.sh`
 
