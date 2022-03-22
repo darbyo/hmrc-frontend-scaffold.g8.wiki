@@ -1,3 +1,5 @@
+See below for all steps required for getting started with hmrc-frontend-scaffold. This section includes information on creating new projects from scratch, both internal and external to HMRC, and retrospectively adding scaffolds to an existing project.
+
 # Creating a new service
 
 To create a new service *locally*:
