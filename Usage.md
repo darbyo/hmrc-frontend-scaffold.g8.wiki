@@ -176,7 +176,7 @@ Add view model to CYA page, URLs, Navigation
 
 ## Int Page
 
-`~g8Scaffold IntPage`<br>
+`~g8Scaffold intPage`<br>
 `~ className [MyNewPage]:`<br>
 `~ minimum [0]:`<br>
 `~ maximum [Int.MaxValue]: 100000`<br>
