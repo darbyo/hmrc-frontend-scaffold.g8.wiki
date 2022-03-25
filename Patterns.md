@@ -153,7 +153,7 @@ for {
 
 It is also common to have a [DataRequiredAction](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/actions/DataRequiredAction.scala), this is added to controllers that require the userAnswers object to exist in the request already, before they can interact with it.
 
-# Property based testing
+# Generator-driven testing
 
 Property based testing is based around the idea of testing a 'property' of a piece of functionality. Where a property is a high-level specification of behaviour that should hold true for a range of inputs. Instead of writing tests with manually created examples, a property-based test defines the range/type(s) of inputs it needs for which the property should always remain the same.
 
