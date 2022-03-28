@@ -164,9 +164,11 @@ Property based testing is based around the idea of testing a 'property' of a pie
 
 As per [ScalaTest documentation](https://www.scalatest.org/user_guide/property_based_testing), properties are specified as functions and the data points used to check properties which can be supplied by either tables or generators. Generator-driven property checks are the most common way of writing property based tests on MDTP - performed via use of the [ScalaCheck](https://scalacheck.org/) library.
 
+Within MDTP we don't often write too many true 'property' based tests, but we can and do use the Gen library to help us generate large samples of data. Which can be super useful for test things such as forms - which can receive many different data inputs. 
+
 ## Usage and examples
 
-The most common way for writing a property based test is by using the `Prop.forall` method. Note: in the example below, no `Generator` is required as a parameter to the function as generators for Int are provided implicitly by `Arbitrary`.
+The most common way for writing a generator driven test is by using the `Prop.forall` method. Note: in the example below, no `Generator` is required as a parameter to the function as generators for Int are provided implicitly by `Arbitrary`.
 ```scala
 forAll { (n: Int) =>
    // Add assertion here
