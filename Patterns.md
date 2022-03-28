@@ -2,9 +2,11 @@ Common patterns that can be used when building Scala/Play services. These patter
 
 # Navigator and Check Mode(s)
 
-The Navigator and CheckMode patterns go hand-in-hand for managing routing around an application. This approach uses a single class for handling all routing logic, as opposed to having it directly in controllers. An advantage of doing it this way is that it is easier to isolate and test the navigation behaviour, whilst not having to test additional logic from the controller - which is likely already handling multiple pieces of functionality. It is also often easier to read and understand the journey and flow through the application when you can see it in one place, as opposed to having to open multiple controllers to find where they route.
+The Navigator and CheckMode patterns go hand-in-hand for managing routing around an application. This approach uses a single class for handling all routing logic, as opposed to having it directly in controllers.
 
-CheckMode is used to facilitate the requirement of wanting to route from a page, when you have navigated to it from the CheckYourAnswers page. Often, if there is no related downstream information, the routing in CheckMode will simply take you back to the CheckYourAnswers page, this allows users to go back and edit a single value in the journey and return without the need to go through the entire journey.
+The advantages of doing this are firstly that it helps to simplify controllers, by extracting out the sometimes-complex routing functionality. Also, it is easier to isolate and test the navigation behaviour, whilst not having to test additional logic from the controller - which is likely already handling multiple pieces of functionality. Finally it is easier to read and understand the journey and flow through the application when you can see it in one clear place, as opposed to having to open multiple controllers to find where they route.
+
+CheckMode is used to facilitate the requirement of wanting to route from a page, when you have navigated to it from the CheckYourAnswers page. Often, if there is no related downstream information, the routing in CheckMode will simply take you back to the CheckYourAnswers page, this allows users to go back and edit a single value in the journey and return without the need to go through the entire remaining journey again.
 
 One thing that _must_ be considered is that this can become an anti-pattern very quickly, if used for large services with complex routing. You will end up with one huge file (and a bigger test file), with multiple branches and likely have high cyclomatic complexity. An alternative to a Navigator can be Page-based navigation (see below).
 
@@ -44,11 +46,12 @@ private def complexRoute(answers: UserAnswers): Call = {
     }
   }
 ```
+
 ## Page-based navigation
 
-with Page-based navigation the routing methods are created within the context of a `Page` and not a global `Navigator`. 
+As mentioned above, Page-based navigation should be used for services that have more complex routing or looping/list style data. In this case, routing methods are created within the context of a `Page` and not a global `Navigator`. 
 
-The general usage pattern for this scenario is a simple trait named Page, that all PageObjects extend. This gives all pages a `navigate` method that can be called from controller's submit methods. The Page trait has `navigateInNormalMode` and `navigateInCheckMode` methods, by default these throw `NotImplementedError`s to force the developer not to forget to implement them.
+The general usage pattern for this scenario is a simple trait named Page, that all PageObjects extend. This gives all pages a `navigate` method that can be called from a controller's submit method. The Page trait has `navigateInNormalMode` and `navigateInCheckMode` methods, by default these throw `NotImplementedError`s to force the developer not to forget to implement them.
 
 ```scala
 trait Page {
@@ -72,6 +75,8 @@ override protected def navigateInNormalMode(answers: UserAnswers): Call =
 
 override protected def navigateInCheckMode(answers: UserAnswers): Call =
    routes.SimpleRoutingController.onPageLoad(CheckMode, index)
+
+----------OR----------
 
 override protected def navigateInNormalMode(answers: UserAnswers): Call =
    answers.get(ComplexPage) match {
