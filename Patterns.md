@@ -199,7 +199,7 @@ implicit def dontShrink[A]: Shrink[A] = Shrink.shrinkAny
 
 # Maintaining data in consistent states
 
-Data management within a user journey is a critically important aspect to writing a web application suitable for MDTP and extra consideration should be taken as there are some scenarios where data _can_ get a little bit inconsistent. The first common problem is through user behaviour and it related to dependent data. 
+Data management within a user journey is a critically important aspect to writing a web application suitable for MDTP and extra consideration should be taken as there are some scenarios where data _can_ get a little bit inconsistent. The first common problem is through user behaviour and is related to dependent data. 
 
 ## Cleanup
 
@@ -210,22 +210,22 @@ Did your business make sales? Yes
 Did your business make sales? No
 ```
 
-Above is an example of dependent data, in this example there is the initial question about a business making sales. If the user says yes then we require more info. Where as if they say no, we don't. This can cause is problems when we get to submission of data in two ways. Firstly, imagine a user has said yes to the first question then answered all the questions and arrived at the Check Your Answers page. The user could go back and change their answer from yes to no and because of the way `UserAnswers` is structured then all of the dependent, downstream data would still exist, but we would no longer want to submit this as it is not relevant. This brings in the `cleanUp` method which should be called upon changing the answer, this would delete downstream data:
+Above is an example of dependent data, in this example there is the initial question about a business making sales. If the user says yes then we require more info. Where as if they say no, we don't. This can cause problems when we get to submission. Firstly, imagine a user has said yes to the first question then answered the second question, arriving at the Check Your Answers page. The user could go back and change their answer from yes to no and because of the way `UserAnswers` is structured, the answer to the second question would still exist in the model, but we would no longer want to submit that as it is no longer relevant. This brings in the need for the `cleanUp` method which should be called upon changing the answer, this would delete downstream data:
 
 ```scala
 override def cleanup(value: Option[Boolean], userAnswers: UserAnswers): Try[UserAnswers] = {
     value match {
-      case Some(false) => userAnswers.remove(SalesQuery)
+      case Some(false) => userAnswers.remove(SalesValuePage)
       case _ => super.cleanup(value, userAnswers)
     }
   }
 ```
 
-The other way information can become inconsistent is if the user goes to edit their answer to the first question, but this time changes it from no to yes and submits. When they arrive at the first dependant info question they change their mind and click back a couple of times to arrive at the Check Your Answers page. But the answer to the first question is now yes and we have no dependant data. One way we can check these data models is with [Cats](https://typelevel.org/cats/datatypes/validated.html) `Validated`. (Below)
+The other way information can become inconsistent is if the user goes to edit their answer to the first question, but this time changes it from no to yes. When they arrive at the page for the second question (the dependant data) they could change their mind and click back a couple of times to arrive at the Check Your Answers page. But the answer to the first question is now yes instead of no and be don't have the second question that should also have been answered. For this reason, we should always validate our userAnswers data before submission, giving us a chance to correct anything in a graceful way and not having a generic exception thrown to the user. A common way of doing this on MDTP is through [Cats](https://typelevel.org/cats/datatypes/validated.html) `Validated`.
 
 ## Validated
 
-[Cats](https://typelevel.org/cats/datatypes/validated.html) `Validated` is a type that looks a bit like an 'Either', this allows us to collect errors and the left or our valid output on the right. For more low-level information on how `Validated` works, see [Michael Wolfendale](https://github.com/wolfendale)'s blog post on [Data validation with cats](https://wolfendale.github.io/scala/cats/2021/01/27/data-validation-with-cats/). See below for an example of how it can be used in a service fit for MDTP.
+[Cats](https://typelevel.org/cats/datatypes/validated.html) `Validated` is a type that looks like an 'Either', which allows us to collect errors on the left and our valid output on the right. For more low-level information on how `Validated` works, see [Michael Wolfendale](https://github.com/wolfendale)'s blog post on [Data validation with cats](https://wolfendale.github.io/scala/cats/2021/01/27/data-validation-with-cats/). For the context of this documentation, we can see below some examples of how it can be used in a service fit for MDTP.
 
 
 ```
@@ -238,7 +238,8 @@ Does you business have a website? Yes
 This scenario we have 2 questions, where if answered yes we would ask one more question for each. We want to be able to validate that if the user has said yes to either of the questions then the subsequent question should be answered. For this scenario we are using a ValidatedNec (NonEmptyChain), this guarantees at least one element will be present, this makes sense because if we do end up on the 'left' of the validated then we should logically have at least one error. In a case when there are multiple errors then we will get them all. 
 
 ```scala
-type ValidationResult[A] = ValidatedNec[ValidationError, A] //This is the same as Validated[NonEmptyChain[ValidationError], A]
+type ValidationResult[A] = ValidatedNec[ValidationError, A]
+// ^ This is the same as Validated[NonEmptyChain[ValidationError], A]
 
 def fromUserAnswers(answers: UserAnswers): ValidationResult[BusinessSalesRequest] =
     (
@@ -253,8 +254,8 @@ private def validateBusinessSales(answers: UserAnswers): ValidationResult[Option
    answers.get(BusinessSalesPage) match {
       case Some(true) =>
          answers.get(BusinessSalesAmountPage) match {
-            case Some(value) => Some(value).validNec
-            case None        => DataMissingError(BusinessSalesAmountPage).invalidNec
+            case None  => DataMissingError(BusinessSalesAmountPage).invalidNec
+            case value => value.validNec
          }
       case Some(false) => None.validNec
       case None        => DataMissingError(SoldGoodsFromNiPage).invalidNec
@@ -263,7 +264,7 @@ private def validateBusinessSales(answers: UserAnswers): ValidationResult[Option
 private def validatewebsite(answers: UserAnswers) = ???
 ```
 
-This type of validation becomes very useful when we need to resolve the issues, as we know what all of the errors are, so we could use this information then then redirect a user back down a journey to fill-in or correct the problems
+This type of validation becomes very useful when we need to resolve the issues gracefully with the user. As we know all of the errors, we could use this information to redirect a user back down the specific part of the journey to fill-in or correct incorrect information.
 
 # View & View models
 
