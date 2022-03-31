@@ -143,20 +143,20 @@ override protected def navigateInNormalMode(answers: UserAnswers): Call =
 override protected def navigateInCheckMode(answers: UserAnswers): Call =
    routes.SimpleRoutingController.onPageLoad(CheckMode, index)
 
-----------OR----------
+// ----------OR----------
 
 override protected def navigateInNormalMode(answers: UserAnswers): Call =
    answers.get(ComplexPage) match {
       case Some(true)  => routes.TrueComplexRouteController.onPageLoad(NormalMode)
       case Some(false) => routes.FalseComplexRouteController.onPageLoad(NormalMode)
-      case _ => ???
+      case _ => routes.JourneyRecoveryController.onPageLoad()
    }
 
 override protected def navigateInCheckMode(answers: UserAnswers): Call =
    answers.get(ComplexPage) match {
       case Some(true)  => routes.TrueComplexRouteController.onPageLoad(CheckMode)
       case Some(false) => routes.FalseComplexRouteController.onPageLoad(CheckMode)
-      case _ => ???
+      case _ => routes.JourneyRecoveryController.onPageLoad()
    }  
 ```
 
