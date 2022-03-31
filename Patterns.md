@@ -100,17 +100,19 @@ The routeMap will then do one of two things, for simple routing it will return t
 private val normalRoutes: Page => UserAnswers => Call = {
    case SimplePage         => _ => routes.SimpleRoutingController.onPageLoad(NormalMode)
    case ComplexRoutingPage => complexRoute
-   case _ => ???
+   case _ => routes.JourneyRecoveryController.onPageLoad()
 }
 
 private def complexRoute(answers: UserAnswers): Call = {
     (answers.get(ComplexRoutingPage)) match {
       case Some(true)     => routes.TrueComplexRouteController.onPageLoad(NormalMode)
       case Some(false)    => routes.FalseComplexRouteController.onPageLoad(NormalMode)
-      case _ => ???
+      case _ => routes.JourneyRecoveryController.onPageLoad()
     }
   }
 ```
+
+Note above the reference to `JourneyRecoveryController`, this is often one way of dealing with problems that should logically never occur, but in some navigation scenarios they can occur if a user randomly navigates to URLs that don't follow the expected flow. The implementation of the recovery controller varies based on how valuable a team thinks it could be. This can either be used proactively to work out what the problem is and send the user down the correct journey. Or it can be used to clear out the session data and advise the user to start again.
 
 ## Page-based navigation
 
