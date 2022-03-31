@@ -73,7 +73,7 @@ The advantages of doing this are firstly that it helps to simplify controllers, 
 
 CheckMode is used to facilitate the requirement of wanting to route from a page, when you have navigated to it from the CheckYourAnswers page. Often, if there is no related downstream information, the routing in CheckMode will simply take you back to the CheckYourAnswers page, this allows users to go back and edit a single value in the journey and return without the need to go through the entire remaining journey again.
 
-One thing that _must_ be considered is that this can become an anti-pattern very quickly, if used for large services with complex routing. You will end up with one huge file (and a bigger test file), with multiple branches and likely have high cyclomatic complexity. An alternative to a Navigator can be Page-based navigation (see below).
+One thing that _must_ be considered is that this can become an anti-pattern very quickly, if used for large services with highly complex routing. You will end up with one huge file (and a bigger test file), with multiple branches and likely have high cyclomatic complexity. An alternative to a Navigator can be Page-based navigation (see below). Complex routing could be classified as having multiple loops or nested loops of data, which can build up in complexity as the user adds more data.
 
 ## Functionality
 
