@@ -1,5 +1,70 @@
 Common patterns that can be used when building Scala/Play services. These patterns may be able to provide the answer to some problems that you have been trying to solve. 
 
+# UserAnswers
+
+UserAnswers is a data model, used typically by a SessionRepository, for storing all of the information a user has entered in their session. It uses a `JsObject` to allow an iterative approach to adding, removing or editing values in the Json with minimal rework to the structure of the overall data model. The SessionRepository is an implementation of a [PlayMongoRepository](https://github.com/hmrc/hmrc-mongo/blob/main/hmrc-mongo-play-28/src/main/scala/uk/gov/hmrc/mongo/play/json/PlayMongoRepository.scala) from [hmrc-mongo](https://github.com/hmrc/hmrc-mongo) that allows you to interact with a mongoDB collection containing UserAnswers.
+
+See examples of [UserAnswers](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/models/UserAnswers.scala) and [SessionRepository](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/repositories/SessionRepository.scala).
+
+## Functionality
+
+The UserAnswers case class typically has the following functionality:
+
+* An Index, or values from which an Index can be created
+* `data: JsObject = Json.obj()` - a variable to store the data that a user has entered
+* `lastUpdated: Instant = Instant.now` - a variable used for TTL
+* `get`, `set` and `remove` for editing the Json in the `data` variable
+* A companion object containing explicit reads, writes and format
+
+While the SessionRepository typically has the following functionality:
+
+* TTL and Index configuration
+* `keepAlive` - a method to update the lastUpdated field on a document
+* `get`, `set` and `clear`  - methods for interacting with the mongo collection
+
+## Usage and examples
+
+The standard usage pattern for working with a SessionRepository and UserAnswers is to store the UserAnswers data inside the request that is passed around to all controllers. The UserAnswers object is created at the point in which a user begins their journey:
+```scala
+for {
+   updatedAnswers <- Future.fromTry(
+      request.userAnswers.getOrElse(
+         UserAnswers(
+            userId = request.userId,
+            lastUpdated = Instant.now(clock)
+         )
+      ).set(ExamplePage, value))
+   _ <- cc.sessionRepository.set(updatedAnswers)
+} yield {...}
+```
+and then is updated as part of the submission method from every controller that stores users answers data:
+``` scala
+def onSubmit(): Action[AnyContent] = cc.authAndGetData.async {
+   implicit request =>
+      
+   val form = ???
+   form.bindFromRequest().fold(
+   formWithErrors => ???,
+   value =>
+      for {
+         updatedAnswers <- Future.fromTry(
+            request.userAnswers.set(ExamplePage, value)
+         )
+         _ <- cc.sessionRepository.set(updatedAnswers)
+      } yield Redirect(...)      
+   )
+}
+```
+Finally the UsersAnswers data should be removed from the SessionRepository both through TTL expiry, or whenever the data is no longer needed, such as successful submission of their journey:
+
+```scala
+for {
+   _ <- cc.sessionRepository.clear(request.userId)
+} yield {...}
+```
+
+It is also common to have a [DataRequiredAction](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/actions/DataRequiredAction.scala), this is added to controllers that require the userAnswers object to exist in the request already, before they can interact with it. This provides safety in the user trying to enter date when either there is a problem with that database or if their session has expired.
+
 # Navigator and Check Mode(s)
 
 The Navigator and CheckMode patterns go hand-in-hand for managing routing around an application. This approach uses a single class for handling all routing logic, as opposed to having it directly in controllers.
@@ -92,71 +157,6 @@ override protected def navigateInCheckMode(answers: UserAnswers): Call =
       case _ => ???
    }  
 ```
-
-# UserAnswers
-
-UserAnswers is a data model, used typically by a SessionRepository, for storing all of the information a user has entered in their session. It uses a `JsObject` to allow an iterative approach to adding, removing or editing values in the Json with minimal rework to the structure of the overall data model. The SessionRepository is an implementation of a [PlayMongoRepository](https://github.com/hmrc/hmrc-mongo/blob/main/hmrc-mongo-play-28/src/main/scala/uk/gov/hmrc/mongo/play/json/PlayMongoRepository.scala) from [hmrc-mongo](https://github.com/hmrc/hmrc-mongo) that allows you to interact with a mongoDB collection containing UserAnswers.
-
-See examples of [UserAnswers](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/models/UserAnswers.scala) and [SessionRepository](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/repositories/SessionRepository.scala).
-
-## Functionality
-
-The UserAnswers case class typically has the following functionality:
-
-* An Index, or values from which an Index can be created
-* `data: JsObject = Json.obj()` - a variable to store the data that a user has entered
-* `lastUpdated: Instant = Instant.now` - a variable used for TTL
-* `get`, `set` and `remove` for editing the Json in the `data` variable
-* A companion object containing explicit reads, writes and format
-
-While the SessionRepository typically has the following functionality:
-
-* TTL and Index configuration
-* `keepAlive` - a method to update the lastUpdated field on a document
-* `get`, `set` and `clear`  - methods for interacting with the mongo collection
-
-## Usage and examples
-
-The standard usage pattern for working with a SessionRepository and UserAnswers is to store the UserAnswers data inside the request that is passed around to all controllers. The UserAnswers object is created at the point in which a user begins their journey:
-```scala
-for {
-   updatedAnswers <- Future.fromTry(
-      request.userAnswers.getOrElse(
-         UserAnswers(
-            userId = request.userId,
-            lastUpdated = Instant.now(clock)
-         )
-      ).set(ExamplePage, value))
-   _ <- cc.sessionRepository.set(updatedAnswers)
-} yield {...}
-```
-and then is updated as part of the submission method from every controller that stores users answers data:
-``` scala
-def onSubmit(): Action[AnyContent] = cc.authAndGetData.async {
-   implicit request =>
-      
-   val form = ???
-   form.bindFromRequest().fold(
-   formWithErrors => ???,
-   value =>
-      for {
-         updatedAnswers <- Future.fromTry(
-            request.userAnswers.set(ExamplePage, value)
-         )
-         _ <- cc.sessionRepository.set(updatedAnswers)
-      } yield Redirect(...)      
-   )
-}
-```
-Finally the UsersAnswers data should be removed from the SessionRepository both through TTL expiry, or whenever the data is no longer needed, such as successful submission of their journey:
-
-```scala
-for {
-   _ <- cc.sessionRepository.clear(request.userId)
-} yield {...}
-```
-
-It is also common to have a [DataRequiredAction](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/controllers/actions/DataRequiredAction.scala), this is added to controllers that require the userAnswers object to exist in the request already, before they can interact with it. This provides safety in the user trying to enter date when either there is a problem with that database or if their session has expired. 
 
 # Generator-driven testing
 
