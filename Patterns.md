@@ -294,7 +294,22 @@ private def validateBusinessSales(answers: UserAnswers): ValidationResult[Option
 private def validatewebsite(answers: UserAnswers) = ???
 ```
 
-This type of validation becomes very useful when we need to resolve the issues gracefully with the user. As we know all of the errors, we could use this information to redirect a user back down the specific part of the journey to fill-in or correct incorrect information.
+This type of validation becomes very useful when we need to resolve the issues gracefully with the user. As we know all of the errors, we could use this information to redirect a user back down the specific part of the journey to fill-in or correct incorrect information. This is why this type of validation is done to check our submission model. 
+
+
+The pattern for checking a submission at the end of the journey is simply an extension of the pattern above. There is firstly a called to the `fromUserAnswers` method that returns our `ValidationResult[A]` which we can then match on to see if the submission should go ahead. If valid, then the users application can submit and if not the we can route the user to fill in any missing or incorrect information. 
+
+```scala
+
+def onSubmit(): Action[AnyContent] = cc.authAndGetData(period).async {
+   implicit request =>
+      service.fromUserAnswers(request.userAnswers) match {
+         case Valid(data) => // Submission logic goes here
+         case Invalid(errors) => // Failure logic goes here, logging, JourneyRecovery etc...
+      }
+}
+
+```
 
 # View & View models
 
