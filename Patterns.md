@@ -114,6 +114,27 @@ private def complexRoute(answers: UserAnswers): Call = {
 
 Note above the reference to `JourneyRecoveryController`, this is often one way of dealing with problems that should logically never occur, but in some navigation scenarios they can occur if a user randomly navigates to URLs that don't follow the expected flow. The implementation of the recovery controller varies based on how valuable a team thinks it could be. This can either be used proactively to work out what the problem is and send the user down the correct journey. Or it can be used to clear out the session data and advise the user to start again.
 
+It is also important to know that the Navigator will only be called if the form has validated successfully and we know that we definitely need to handle the routing. An example of this can be seen below.
+
+```scala
+
+def onSubmit(mode: Mode): Action[AnyContent] = cc.authAndGetData(period).async {
+    implicit request =>
+
+      form.bindFromRequest().fold(
+        formWithErrors =>
+          Future.successful(BadRequest(view(formWithErrors, mode))),
+
+        value =>
+          for {
+            updatedAnswers <- Future.fromTry(request.userAnswers.set(Page, value))
+            _              <- cc.sessionRepository.set(updatedAnswers)
+          } yield Redirect(Navigator.nextPage(Page, modem, updatedAnswers))
+      )
+  }
+
+```
+
 ## Page-based navigation
 
 As mentioned above, Page-based navigation should be used for services that have more complex routing or looping/list style data. In this case, routing methods are created within the context of a `Page` and not a global `Navigator`. 
