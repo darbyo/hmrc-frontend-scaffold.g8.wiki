@@ -169,7 +169,7 @@ g8Scaffold radioButtonPage
 
 You will then be prompted for: 
 ```console
-~ class name [MyNewPage]: PlaceOfBusiness
+~ class name [RadioButtonPageName]: PlaceOfBusiness
 ~ title [placeOfBusiness]: What is your primary place of business?
 ~ option1key [option1]: UK
 ~ option1msg [Option 1]: UK
