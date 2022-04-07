@@ -19,7 +19,7 @@ g8Scaffold stringPage
 
 You will then be prompted for: 
 ```console
- ~ class name [MyNewPage]: BusinessName
+ ~ class name [StringPageName]: BusinessName
  ~ maxLength [100]: 100
 ```
 
@@ -50,231 +50,271 @@ Update messages, update validation, add view model to CYA page, URLs, Navigation
 
 ## Yes/No Page
 
-`~g8Scaffold yesNoPage`<br>
-`~ class name [MyNewPage]: DoesBusinessMakeSales`<br>
-`~ success`<br>
+Firstly, from the route of the project, enter SBTs interactive shell and run : 
+```console
+g8Scaffold yesNoPage
+```
 
-### What you get
+You will then be prompted for: 
+```console
+ ~ class name [YesNoPageName]: DoesBusinessMakeSales
+```
 
-app/controllers/DoesBusinessMakeSalesController.scala <br>
-app/forms/DoesBusinessMakeSalesFormProvider.scala <br>
-app/pages/DoesBusinessMakeSalesPage.scala <br>
-app/viewmodels/checkAnswers/DoesBusinessMakeSalesSummary.scala <br>
-app/views/DoesBusinessMakeSalesView.scala.html <br>
-generated-test/controllers/DoesBusinessMakeSalesControllerSpec.scala <br>
-generated-test/forms/DoesBusinessMakeSalesFormProviderSpec.scala <br>
-generated-test/pages/DoesBusinessMakeSalesPageSpec.scala <br>
-migrations/DoesBusinessMakeSales.sh <br>
+This will create the following files:
+* app/controllers/DoesBusinessMakeSalesController.scala
+* app/forms/DoesBusinessMakeSalesFormProvider.scala
+* app/pages/DoesBusinessMakeSalesPage.scala
+* app/viewmodels/checkAnswers/DoesBusinessMakeSalesSummary.scala
+* app/views/DoesBusinessMakeSalesView.scala.html
+* generated-test/controllers/DoesBusinessMakeSalesControllerSpec.scala
+* generated-test/forms/DoesBusinessMakeSalesFormProviderSpec.scala
+* generated-test/pages/DoesBusinessMakeSalesPageSpec.scala
+* migrations/DoesBusinessMakeSales.sh
 
-### Post scaffold actions
+Secondly, you will then have to exit out of SBTs interactive shell and run:
+```console
+~./migrate.sh
+```
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have not yet been added to app.routes.
-
-run `~./migrate.sh`
-
-Compilation will now be successful and unit tests passing.
+Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$yesNoPageName`
 
 ### Post migration considerations
 
-Update messages, add view model to CYA page, URLs, Navigation
+Update messages, add view model to CYA page, URLs, Navigation.
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/yesNoPage.png" alt="yes/no page example" width="550" height="500"/>
 
-## Page
+## Content page
 
-`~g8Scaffold page`<br>
-`~ class name [MyNewPage]: BusinessInformation`<br>
-`~ success`
+Firstly, from the route of the project, enter SBTs interactive shell and run : 
+```console
+g8Scaffold contentPage
+```
 
-### What you get
+You will then be prompted for: 
+```console
+~ class name [ContentPageName]: BusinessInformation
+```
 
-app/controllers/BusinessInformationController.scala <br>
-app/views/BusinessInformationView.scala.html <br>
-generated-test/controllers/BusinessInformationControllerSpec.scala <br>
-migrations/BusinessInformation.sh <br>
+This will create the following files:
 
-### Post scaffold actions
+* app/controllers/BusinessInformationController.scala
+* app/views/BusinessInformationView.scala.html
+* generated-test/controllers/BusinessInformationControllerSpec.scala
+* migrations/BusinessInformation.sh
 
-run `~./migrate.sh`
+Secondly, you will then have to exit out of SBTs interactive shell and run:
+```console
+~./migrate.sh
+```
+
+Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$contentPageName`
 
 ### Post migration considerations
 
-Update messages + add content, URL, Navigation
+Update messages, URL, Navigation.
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/page.png" alt="page example" width="550" height="500"/>
 
-## Question Page
+## Multiple questions page
 
-`~ g8Scaffold questionPage`<br>
-`~ class name [MyNewPage]: BusinessAddress`<br>
-`~ field1Name [field1]: Address Line 1`<br>
-`~ field1MaxLength [100]:`<br>
-`~ field2Name [field1]: Postcode`<br>
-`~ field2MaxLength [100]: 7`<br>
-`~ success`
+Firstly, from the route of the project, enter SBTs interactive shell and run : 
+```console
+g8Scaffold multipleQuestionsPage
+```
+
+You will then be prompted for: 
+```console
+~ class name [MultipleQuestionsPageName]: BusinessAddress
+~ field1Name [field1]: Address Line 1
+~ field1MaxLength [100]: 100
+~ field2Name [field1]: Postcode
+~ field2MaxLength [100]: 7
+```
+
+This will create the following files:
 
 ### What you get
 
-app/controllers/BusinessAddressController.scala <br>
-app/forms/BusinessAddressFormProvider.scala <br>
-app/models/BusinessAddress.scala <br>
-app/pages/BusinessAddressPage.scala <br>
-app/viewmodels/checkAnswers/BusinessAddressSummary.scala <br>
-app/views/BusinessAddressView.scala.html <br>
-generated-test/controllers/BusinessAddressControllerSpec.scala <br>
-generated-test/forms/BusinessAddressFormProviderSpec.scala  <br>
-generated-test/pages/BusinessAddressPageSpec.scala <br>
-migrations/BusinessAddress.sh <br>
-Compile errors until adding routes etc…
+* app/controllers/BusinessAddressController.scala
+* app/forms/BusinessAddressFormProvider.scala
+* app/models/BusinessAddress.scala
+* app/pages/BusinessAddressPage.scala
+* app/viewmodels/checkAnswers/BusinessAddressSummary.scala
+* app/views/BusinessAddressView.scala.html
+* generated-test/controllers/BusinessAddressControllerSpec.scala
+* generated-test/forms/BusinessAddressFormProviderSpec.scala
+* generated-test/pages/BusinessAddressPageSpec.scala
+* migrations/BusinessAddress.sh
 
-### Post scaffold actions
+Secondly, you will then have to exit out of SBTs interactive shell and run:
+```console
+~./migrate.sh
+```
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have not yet been added to app.routes.
-
-run `~./migrate.sh`
-
-Compilation will now be successful and unit tests passing.
+Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$multipleQuestionsPageName`
 
 ### Post migration considerations
 
-Update messages, Update validation on fields, Add additional fields, Add view model to CYA page, URLs, Navigation
+Update messages, Update validation on fields, Add additional fields, Add view model to CYA page, URLs, Navigation.
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/questionPage.png" alt="question page example" width="550" height="500"/>
 
-## Options Page
+## Radio button page
 
-`~g8Scaffold optionsPage`<br>
-`~ class name [MyNewPage]: PlaceOfBusiness`<br>
-`~ title [placeOfBusiness]: What is your primary place of business?`<br>
-`~ option1key [option1]: UK`<br>
-`~ option1msg [Option 1]: UK`<br>
-`~ option2key [option2]: EU`<br>
-`~ option2msg [Option 2]: EU`<br>
-`~ success`
+Firstly, from the route of the project, enter SBTs interactive shell and run : 
+```console
+g8Scaffold radioButtonPage
+```
 
-### What you get
+You will then be prompted for: 
+```console
+~ class name [MyNewPage]: PlaceOfBusiness
+~ title [placeOfBusiness]: What is your primary place of business?
+~ option1key [option1]: UK
+~ option1msg [Option 1]: UK
+~ option2key [option2]: EU
+~ option2msg [Option 2]: EU
+```
 
-app/controllers/PlaceOfBusinessController.scala <br>
-app/forms/PlaceOfBusinessFormProvider.scala <br>
-app/models/PlaceOfBusiness.scala <br>
-app/pages/PlaceOfBusinessPage.scala <br>
-app/viewmodels/checkAnswers/PlaceOfBusinessSummary.scala <br>
-app/views/PlaceOfBusinessView.scala.html <br>
-generated-test/controllers/PlaceOfBusinessControllerSpec.scala <br>
-generated-test/forms/PlaceOfBusinessFormProviderSpec.scala <br>
-generated-test/pages/PlaceOfBusinessPageSpec.scala <br>
-migrations/PlaceOfBusiness.sh <br>
+This will create the following files:
 
-### Post scaffold actions
+* app/controllers/PlaceOfBusinessController.scala
+* app/forms/PlaceOfBusinessFormProvider.scala
+* app/models/PlaceOfBusiness.scala
+* app/pages/PlaceOfBusinessPage.scala
+* app/viewmodels/checkAnswers/PlaceOfBusinessSummary.scala
+* app/views/PlaceOfBusinessView.scala.html
+* generated-test/controllers/PlaceOfBusinessControllerSpec.scala
+* generated-test/forms/PlaceOfBusinessFormProviderSpec.scala
+* generated-test/pages/PlaceOfBusinessPageSpec.scala
+* migrations/PlaceOfBusiness.sh
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have not yet been added to app.routes.
+Secondly, you will then have to exit out of SBTs interactive shell and run:
+```console
+~./migrate.sh
+```
 
-run `~./migrate.sh`
-
-Compilation will now be successful and unit tests passing.
+Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$radioButtonPage`
 
 ### Post migration considerations
 
-Add view model to CYA page, URLs, Navigation
+Add any additional radio options, add view model to CYA page, URLs, Navigation.
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/optionsPage.png" alt="options page example" width="550" height="500"/>
 
-## Int Page
+## Int page
 
-`~g8Scaffold intPage`<br>
-`~ className [MyNewPage]:`<br>
-`~ minimum [0]:`<br>
-`~ maximum [Int.MaxValue]: 100000`<br>
-`~ success`
+Firstly, from the route of the project, enter SBTs interactive shell and run : 
+```console
+g8Scaffold intPage
+```
 
-### What you get
+You will then be prompted for: 
+```console
+~ className [IntPageName]:
+~ minimum [0]:0
+~ maximum [Int.MaxValue]: 100000
+```
 
-app/controllers/HowManyEmployeesController.scala <br>
-app/forms/HowManyEmployeesFormProvider.scala <br>
-app/pages/HowManyEmployeesPage.scala <br>
-app/viewmodels/checkAnswers/HowManyEmployeesSummary.scala <br>
-app/views/HowManyEmployeesView.scala.html <br>
-generated-test/controllers/HowManyEmployeesControllerSpec.scala <br>
-generated-test/forms/HowManyEmployeesFormProviderSpec.scala <br>
-generated-test/pages/HowManyEmployeesPageSpec.scala <br>
-migrations/HowManyEmployees.sh <br>
+This will create the following files:
 
-### Post scaffold actions
+* app/controllers/HowManyEmployeesController.scala
+* app/forms/HowManyEmployeesFormProvider.scala
+* app/pages/HowManyEmployeesPage.scala
+* app/viewmodels/checkAnswers/HowManyEmployeesSummary.scala
+* app/views/HowManyEmployeesView.scala.html
+* generated-test/controllers/HowManyEmployeesControllerSpec.scala
+* generated-test/forms/HowManyEmployeesFormProviderSpec.scala
+* generated-test/pages/HowManyEmployeesPageSpec.scala
+* migrations/HowManyEmployees.sh
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to app.routes.
+Secondly, you will then have to exit out of SBTs interactive shell and run:
+```console
+~./migrate.sh
+```
 
-run `~./migrate.sh`
-
-Compilation will now be successful and unit tests passing.
+Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$intPageName`
 
 ###Post migration considerations
 
-Update messages, Update validationAdd view model to CYA page, URLs, Navigation
+Update messages, Update validation, add view model to CYA page, URLs, Navigation.
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/intPage.png" alt="int page example" width="550" height="500"/>
 
-## Date Page
-`~ g8Scaffold DatePage`<br>
-`~ className [MyNewPage]: FirstSale`<br>
-`~ success`<br>
+## Date page
 
-### What you get
+Firstly, from the route of the project, enter SBTs interactive shell and run : 
+```console
+g8Scaffold datePage
+```
 
-app/controllers/FirstSaleController.scala <br>
-app/forms/FirstSaleFormProvider.scala <br>
-app/pages/FirstSalePage.scala <br>
-app/viewmodels/checkAnswers/FirstSaleSummary.scala <br>
-app/views/FirstSaleView.scala.html <br>
-generated-test/controllers/FirstSaleControllerSpec.scala <br>
-generated-test/forms/FirstSaleFormProviderSpec.scala <br>
-generated-test/pages/FirstSalePageSpec.scala <br>
-migrations/FirstSale.sh <br>
+You will then be prompted for: 
+```console
+~ className [MyNewPage]: FirstSale
+```
 
-### Post scaffold actions
+This will create the following files:
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to app.routes.
+* app/controllers/FirstSaleController.scala
+* app/forms/FirstSaleFormProvider.scala
+* app/pages/FirstSalePage.scala
+* app/viewmodels/checkAnswers/FirstSaleSummary.scala
+* app/views/FirstSaleView.scala.html
+* generated-test/controllers/FirstSaleControllerSpec.scala
+* generated-test/forms/FirstSaleFormProviderSpec.scala
+* generated-test/pages/FirstSalePageSpec.scala
+* migrations/FirstSale.sh
 
-run `~./migrate.sh`
+Secondly, you will then have to exit out of SBTs interactive shell and run:
+```console
+~./migrate.sh
+```
 
-Compilation will now be successful and unit tests passing.
+Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$datePageName`
 
 ### Post migration considerations
-Update messages, update validation, add view model to CYA page, URLs, Navigation
+Update messages, update validation, add view model to CYA page, URLs, Navigation.
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/datePage.png" alt="date page example" width="550" height="500"/>
 
-## CheckBox Page
+## CheckBox page
 
-`~ g8Scaffold DatePage`<br>
-`~ className [MyNewPage]: SalesChannels`<br>
-`~ title [salesChannels]: What sales channels do you use?`<br>
-`~ option1key [option1]: Online`<br>
-`~ option1msg [Option 1]: Online`<br>
-`~ option2key [option2]: In person`<br>
-`~ option2msg [Option 2]: In person`<br>
-`~ success `
+Firstly, from the route of the project, enter SBTs interactive shell and run : 
+```console
+g8Scaffold checkboxPage
+```
 
-### What you get
-app/controllers/SalesChannelsController.scala <br>
-app/forms/SalesChannelsFormProvider.scala <br>
-app/models/SalesChannels.scala <br>
-app/pages/SalesChannelsPage.scala <br>
-app/viewmodels/checkAnswers/SalesChannelsSummary.scala <br>
-app/views/SalesChannelsView.scala.html <br>
-generated-test/controllers/SalesChannelsControllerSpec.scala <br>
-generated-test/forms/SalesChannelsFormProviderSpec.scala <br>
-generated-test/pages/SalesChannelsPageSpec.scala <br>
-migrations/SalesChannels.sh <br>
+You will then be prompted for: 
+```console
+~ className [MyNewPage]: SalesChannels
+~ title [salesChannels]: What sales channels do you use?
+~ option1key [option1]: Online
+~ option1msg [Option 1]: Online
+~ option2key [option2]: In person
+~ option2msg [Option 2]: In person
+```
 
-### Post scaffold actions
+This will create the following files:
+* app/controllers/SalesChannelsController.scala
+* app/forms/SalesChannelsFormProvider.scala
+* app/models/SalesChannels.scala
+* app/pages/SalesChannelsPage.scala
+* app/viewmodels/checkAnswers/SalesChannelsSummary.scala
+* app/views/SalesChannelsView.scala.html
+* generated-test/controllers/SalesChannelsControllerSpec.scala
+* generated-test/forms/SalesChannelsFormProviderSpec.scala
+* generated-test/pages/SalesChannelsPageSpec.scala
+* migrations/SalesChannels.sh
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have yet been added to app.routes.
+Secondly, you will then have to exit out of SBTs interactive shell and run:
+```console
+~./migrate.sh
+```
 
-run `~./migrate.sh`
-
-Compilation will now be successful and unit tests passing.
+Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$checkboxPageName`
 
 ### Post migration considerations
-Update validation, Add view model to CYA page, URLs, Navigation
+Update validation, Add view model to CYA page, URLs, Navigation.
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/checkboxPage.png" alt="checkbox page example" width="550" height="500"/>
