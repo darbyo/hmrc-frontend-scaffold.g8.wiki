@@ -1,8 +1,6 @@
 This repository is a [Giter8](http://www.foundweekends.org/giter8/) template to make building frontend services on the
 [HMRC Multichannel Digital Tax Platform](https://hmrc.github.io) (MDTP) easier.
 
-# Before you start
-
 If you're thinking of using this scaffold to create a new service, or have any questions about it, please get in touch - drop us a line in our [Slack channel](https://hmrcdigital.slack.com/archives/team-scaffolders) (requires an HMRC slack account).
 
 # Prerequisites 
