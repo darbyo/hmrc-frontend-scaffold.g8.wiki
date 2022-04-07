@@ -251,7 +251,7 @@ g8Scaffold datePage
 
 You will then be prompted for: 
 ```console
-~ className [MyNewPage]: FirstSale
+~ className [DatePageName]: FirstSale
 ```
 
 This will create the following files:
@@ -278,7 +278,7 @@ Update messages, update validation, add view model to CYA page, URLs, Navigation
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/datePage.png" alt="date page example" width="550" height="500"/>
 
-## CheckBox page
+## Checkbox page
 
 Firstly, from the route of the project, enter SBTs interactive shell and run : 
 ```console
@@ -287,7 +287,7 @@ g8Scaffold checkboxPage
 
 You will then be prompted for: 
 ```console
-~ className [MyNewPage]: SalesChannels
+~ className [CheckboxPageName]: SalesChannels
 ~ title [salesChannels]: What sales channels do you use?
 ~ option1key [option1]: Online
 ~ option1msg [Option 1]: Online
