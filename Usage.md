@@ -6,40 +6,45 @@ The steps to run a scaffold are as follows:
 
 1. Run the the scaffold - run `sbt` in interactive mode and issue the command `g8Scaffold scaffoldName`, e.g. `g8Scaffold yesNoPage`.  The scaffold will ask you for some inputs and then create the new files required for the page that is being scaffolded - including controller, view, model, form, any relevant tests files and more. 
 
-2. Migrating - after you have used the scaffold to create new files that are needed, you need to `migrate` the scaffold. As g8 scaffolds do not have the ability to edit files (they can only create new ones), there is a separate migration script for all of the scaffolds. This is to be executed after the scaffold has ran. To do this, exit out of `sbt` and run the bash script `migrate.sh` in the root directory of your service. This will modify some existing files in the service to add additional detail such as routes and messages.
+2. Migrating - after you have used the scaffold to create new files that are needed, you need to `migrate` the scaffold. As g8 scaffolds do not have the ability to edit files (they can only create new ones), there is a separate migration script for all of the scaffolds. This is to be executed after the scaffold has run. To do this, exit out of `sbt` and run the bash script `migrate.sh` in the root directory of your service. This will modify some existing files in the service to add additional detail such as routes and messages.
 
 See below for individual examples for each scaffold type...
 
 ## String Page
 
-`~ g8Scaffold stringPage`<br>
-`~ class name [MyNewPage]: BusinessName`<br>
-`~ maxLength [100]:`<br>
-`~ success `<br>
+Firstly, from the route of the project, enter SBTs interactive shell and run : 
+```console
+g8Scaffold stringPage
+```
 
-### What you get
+You will then be prompted for: 
+```console
+ ~ class name [MyNewPage]: BusinessName
+ ~ maxLength [100]: 100
+```
 
-app/controllers/BusinessNameController.scala <br>
-app/forms/BusinessNameFormProvider.scala <br>
-app/pages/BusinessNamePage.scala <br>
-app/viewmodels/checkAnswers/BusinessNameSummary.scala <br>
-app/views/BusinessNameView.scala.html <br>
-generated-test/controllers/BusinessNameControllerSpec.scala <br>
-generated-test/forms/BusinessNameFormProviderSpec.scala <br>
-generated-test/pages/BusinessNamePageSpec.scala <br>
-migrations/BusinessName.sh <br>
+This will create the following files:
 
-### Post scaffold actions
+* app/controllers/BusinessNameController.scala
+* app/forms/BusinessNameFormProvider.scala
+* app/pages/BusinessNamePage.scala
+* app/viewmodels/checkAnswers/BusinessNameSummary.scala
+* app/views/BusinessNameView.scala.html
+* generated-test/controllers/BusinessNameControllerSpec.scala
+* generated-test/forms/BusinessNameFormProviderSpec.scala
+* generated-test/pages/BusinessNamePageSpec.scala
+* migrations/BusinessName.sh
 
-You will have compilation errors in the code until you run the migrate script, this is because there is reference to reverse routes that have not yet been added to app.routes.
+Secondly, you will then have to exit out of SBTs interactive shell and run:
+```console
+~./migrate.sh
+```
 
-run `~./migrate.sh`
-
-Compilation will now be successful and unit tests passing.
+Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$stringPageName`
 
 ### Post migration considerations
 
-Update messages, update validation, add view model to CYA page, URLs, Navigation
+Update messages, update validation, add view model to CYA page, URLs, Navigation.
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/stringPage.png" alt="string page example" width="550" height="500"/>
 
