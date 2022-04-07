@@ -46,6 +46,8 @@ Compilation will now be successful and all unit tests passing - you will be able
 
 Update messages, update validation, add view model to CYA page, URLs, Navigation.
 
+### Example screenshot
+
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/stringPage.png" alt="string page example" width="550" height="500"/>
 
 ## Yes/No Page
@@ -82,6 +84,8 @@ Compilation will now be successful and all unit tests passing - you will be able
 
 Update messages, add view model to CYA page, URLs, Navigation.
 
+### Example screenshot
+
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/yesNoPage.png" alt="yes/no page example" width="550" height="500"/>
 
 ## Content page
@@ -113,6 +117,8 @@ Compilation will now be successful and all unit tests passing - you will be able
 ### Post migration considerations
 
 Update messages, URL, Navigation.
+
+### Example screenshot
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/page.png" alt="page example" width="550" height="500"/>
 
@@ -158,6 +164,8 @@ Compilation will now be successful and all unit tests passing - you will be able
 
 Update messages, Update validation on fields, Add additional fields, Add view model to CYA page, URLs, Navigation.
 
+### Example screenshot
+
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/questionPage.png" alt="question page example" width="550" height="500"/>
 
 ## Radio button page
@@ -200,6 +208,8 @@ Compilation will now be successful and all unit tests passing - you will be able
 ### Post migration considerations
 
 Add any additional radio options, add view model to CYA page, URLs, Navigation.
+
+### Example screenshot
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/optionsPage.png" alt="options page example" width="550" height="500"/>
 
@@ -274,7 +284,10 @@ Secondly, you will then have to exit out of SBTs interactive shell and run:
 Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$datePageName`
 
 ### Post migration considerations
+
 Update messages, update validation, add view model to CYA page, URLs, Navigation.
+
+### Example screenshot
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/datePage.png" alt="date page example" width="550" height="500"/>
 
@@ -315,6 +328,9 @@ Secondly, you will then have to exit out of SBTs interactive shell and run:
 Compilation will now be successful and all unit tests passing - you will be able to view your page at `localhost:$port/$project-name/$checkboxPageName`
 
 ### Post migration considerations
+
 Update validation, Add view model to CYA page, URLs, Navigation.
+
+### Example screenshot
 
 <img src="https://github.com/darbyo/hmrc-frontend-scaffold.g8/blob/main/examples/checkboxPage.png" alt="checkbox page example" width="550" height="500"/>
