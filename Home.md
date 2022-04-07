@@ -7,7 +7,7 @@ If you're thinking of using this scaffold to create a new service, or have any q
 
 ### Prerequisites 
 
-* SBT version 0.13.13 or later installed
+* [SBT](https://www.scala-sbt.org/) version 0.13.13 or later installed
 * [mongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-os-x/) running locally in port `27017`
 
 # What is it?
