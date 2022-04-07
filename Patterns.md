@@ -10,7 +10,7 @@ See examples of [UserAnswers](https://github.com/hmrc/one-stop-shop-returns-fron
 
 The UserAnswers case class typically has the following functionality:
 
-* An Index, or values from which an Index can be created
+* An Index, or values from which an Index can be created, see [example](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/models/UserAnswers.scala#L27)
 * `data: JsObject = Json.obj()` - a variable to store the data that a user has entered
 * `lastUpdated: Instant = Instant.now` - a variable used for TTL
 * `get`, `set` and `remove` for editing the Json in the `data` variable
@@ -18,7 +18,7 @@ The UserAnswers case class typically has the following functionality:
 
 While the SessionRepository typically has the following functionality:
 
-* TTL and Index configuration
+* TTL and Index configuration, see [examples](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/repositories/SessionRepository.scala#L45).
 * `keepAlive` - a method to update the lastUpdated field on a document
 * `get`, `set` and `clear`  - methods for interacting with the mongo collection
 
