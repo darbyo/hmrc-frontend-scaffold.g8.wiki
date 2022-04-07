@@ -183,11 +183,11 @@ override protected def navigateInCheckMode(answers: UserAnswers): Call =
 
 # Generator-driven testing
 
-Property based testing is based around the idea of testing a 'property' of a piece of functionality. Where a property is a high-level specification of behaviour that should hold true for a range of inputs. Instead of writing tests with manually created examples, a property-based test defines the range/type(s) of inputs it needs for which the property should always remain the same.
+Property based testing focuses on the idea of testing a _property_ of a piece of functionality - where a property is a high-level specification of behaviour that should hold true for a range of inputs. Instead of writing tests with manually created data inputs, a property-based test defines the range/type(s) of inputs it needs for which the property should always remain the same.
 
 As per [ScalaTest documentation](https://www.scalatest.org/user_guide/property_based_testing), properties are specified as functions and the data points used to check properties which can be supplied by either tables or generators. Generator-driven property checks are the most common way of writing property based tests on MDTP - performed via use of the [ScalaCheck](https://scalacheck.org/) library.
 
-Within MDTP we don't often write too many true 'property' based tests, but we can and do use the Gen library to help us generate large samples of data. Which can be super useful for test things such as forms - which can receive many different data inputs. 
+Within MDTP we don’t often write too many true ‘property’ based tests, but we do take advantage of the `Gen` library to help us generate large randomised samples of data. These samples can be super useful for testing things such as forms or data mappers - all of which can receive many different data inputs.
 
 ## Usage and examples
 
@@ -216,6 +216,8 @@ def stringsWithMaxLength(maxLength: Int): Gen[String] =
       chars <- listOfN(length, arbitrary[Char])
    } yield chars.mkString
 ```
+
+Another common practice is generating data based on a model. To do this we need implicit model generators for all elements that make up the specific model, for which we can then create an overall `Gen` of the full model - see the following [example](https://github.com/hmrc/safety-and-security-entry-declaration-frontend/blob/main/test-utils/generators/ModelGenerators.scala#L35).
 
 ## Shrinking
 
