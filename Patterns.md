@@ -18,7 +18,7 @@ The UserAnswers case class typically has the following functionality:
 
 While the SessionRepository typically has the following functionality:
 
-* TTL and Index configuration, see [examples](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/repositories/SessionRepository.scala#L45).
+* TTL and Index configuration, see [examples](https://github.com/hmrc/one-stop-shop-returns-frontend/blob/main/app/repositories/SessionRepository.scala#L45)
 * `keepAlive` - a method to update the lastUpdated field on a document
 * `get`, `set` and `clear`  - methods for interacting with the mongo collection
 
