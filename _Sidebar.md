@@ -2,6 +2,7 @@
 
 ## 1. [Home](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki)
 * [Before you start](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#before-you-start)
+* [Prerequisites](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#prerequisites)
 * [What is it?](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#what-is-it)
 * [What it isn't](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#what-it-isnt)
 * [Contributing](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki#contributing)
