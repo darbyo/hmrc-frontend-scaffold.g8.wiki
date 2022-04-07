@@ -5,8 +5,10 @@ This repository is a [Giter8](http://www.foundweekends.org/giter8/) template to 
 
 If you're thinking of using this scaffold to create a new service, or have any questions about it, please get in touch - drop us a line in our [Slack channel](https://hmrcdigital.slack.com/archives/team-scaffolders) (requires an HMRC slack account).
 
-You will need to have sbt version 0.13.13 or later installed.
+### Prerequisites 
 
+* SBT version 0.13.13 or later installed
+* [mongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-os-x/) running locally in port `27017`
 
 # What is it?
 
