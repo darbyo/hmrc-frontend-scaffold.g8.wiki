@@ -313,6 +313,8 @@ def onSubmit(): Action[AnyContent] = cc.authAndGetData(period).async {
 
 ```
 
+You can also see the following [example](https://github.com/hmrc/tax-fraud-reporting-frontend/blob/main/app/services/SubmissionService.scala#L47) of the validation-before-submission pattern.
+
 # View & View models
 
 Twirl is notoriously bad for handling logic, it's hard to read and hard to test and for that reason it is best practice to keep as much logic as possible out of the the views and make that the responsibility of the controller.
