@@ -28,3 +28,6 @@
 * [Views/View models (CYA)](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Patterns#viewsview-models-cya)
 ## 5. [Don't repeat yourself](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Don't-repeat-yourself-(DRY))
 ## 6. [Development approach](https://github.com/darbyo/hmrc-frontend-scaffold.g8/wiki/Development-approach)
+* [Commits & Pull requests](https://github.com/hmrc/hmrc-frontend-scaffold.g8/darbyo/Development-approach#commits--pull-requests)
+* [Fixing mistakes](https://github.com/hmrc/hmrc-frontend-scaffold.g8/darbyo/Development-approach#fixing-mistakes)
+* [Working with the wider team](https://github.com/hmrc/hmrc-frontend-scaffold.g8/darbyo/Development-approach#working-with-the-wider-team)
